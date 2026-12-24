@@ -1,0 +1,81 @@
+import { NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { getProviderConfigurationStatus } from "@/lib/integrations/providers";
+
+export async function GET() {
+  const user = await getCurrentUser();
+  if (!user || user.role !== "ADMIN") {
+    return NextResponse.json({ error: "Admin access required" }, { status: 403 });
+  }
+
+  const [
+    states,
+    attractions,
+    hotels,
+    transportProviders,
+    dataSources,
+    syncLogs,
+    corrections,
+    counts,
+  ] = await Promise.all([
+    prisma.state.findMany({
+      orderBy: { displayOrder: "asc" },
+      include: { updatedBy: { select: { name: true, email: true } } },
+    }),
+    prisma.attraction.findMany({
+      orderBy: { lastUpdatedAt: "desc" },
+      include: {
+        state: { select: { name: true, slug: true } },
+        updatedBy: { select: { name: true, email: true } },
+      },
+      take: 60,
+    }),
+    prisma.hotel.findMany({
+      orderBy: { lastUpdatedAt: "desc" },
+      include: {
+        state: { select: { name: true, slug: true } },
+        updatedBy: { select: { name: true, email: true } },
+      },
+    }),
+    prisma.transportProvider.findMany({
+      include: { state: { select: { name: true } } },
+    }),
+    prisma.dataSource.findMany({ orderBy: { name: "asc" } }),
+    prisma.synchronizationLog.findMany({
+      orderBy: { startedAt: "desc" },
+      include: { dataSource: { select: { name: true, code: true } } },
+      take: 20,
+    }),
+    prisma.dataCorrection.findMany({
+      orderBy: { createdAt: "desc" },
+      include: { user: { select: { name: true, email: true } } },
+      take: 30,
+    }),
+    Promise.all([
+      prisma.user.count(),
+      prisma.attraction.count(),
+      prisma.hotel.count(),
+      prisma.travelItinerary.count(),
+      prisma.newsletterSubscriber.count(),
+    ]),
+  ]);
+
+  return NextResponse.json({
+    counts: {
+      users: counts[0],
+      attractions: counts[1],
+      hotels: counts[2],
+      itineraries: counts[3],
+      subscribers: counts[4],
+    },
+    states,
+    attractions,
+    hotels,
+    transportProviders,
+    dataSources,
+    syncLogs,
+    corrections,
+    providerStatus: getProviderConfigurationStatus(),
+  });
+}

@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tourist_guide_india_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tourism_user
+      POSTGRES_PASSWORD: tourism_password
+      POSTGRES_DB: tourist_guide_india
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

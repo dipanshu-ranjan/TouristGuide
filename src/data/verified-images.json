@@ -1,0 +1,776 @@
+{
+  "state-bihar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Votive_Stupas_-_Mahabodhi_Temple_Complex_-_Bodh_Gaya_%2818%29.jpg/1280px-Votive_Stupas_-_Mahabodhi_Temple_Complex_-_Bodh_Gaya_%2818%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/Votive_Stupas_-_Mahabodhi_Temple_Complex_-_Bodh_Gaya_%2818%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Votive Stupas - Mahabodhi Temple Complex - Bodh Gaya (18).jpg",
+    "attribution": "Sumitsurai (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "state-madhya-pradesh": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Western_Group_of_Temples_-_Khajuraho_12.jpg/1280px-Western_Group_of_Temples_-_Khajuraho_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Western_Group_of_Temples_-_Khajuraho_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Western Group of Temples - Khajuraho 12.jpg",
+    "attribution": "Deepa Chandran2014 (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "state-delhi": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Humayun%27s_Tomb_-_New_Delhi%2C_India.jpg/1280px-Humayun%27s_Tomb_-_New_Delhi%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Humayun%27s_Tomb_-_New_Delhi%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Humayun's Tomb - New Delhi, India.jpg",
+    "attribution": "Akhil Sharma (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "state-uttar-pradesh": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Taj_Mahal_in_March_2004.jpg/1280px-Taj_Mahal_in_March_2004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Taj_Mahal_in_March_2004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Taj Mahal in March 2004.jpg",
+    "attribution": "Dhirad, picture edited by J. A. Knudsen (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "state-himachal-pradesh": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Kee_monastery_Spiti_Valley.JPG/1280px-Kee_monastery_Spiti_Valley.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Kee_monastery_Spiti_Valley.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Kee monastery Spiti Valley.JPG",
+    "attribution": "Ksuryawanshi (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "state-kerala": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Houseboat_on_Alleppey_backwaters_%28Kerala%2C_India_2023%29_%2852704577484%29.jpg/1280px-Houseboat_on_Alleppey_backwaters_%28Kerala%2C_India_2023%29_%2852704577484%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Houseboat_on_Alleppey_backwaters_%28Kerala%2C_India_2023%29_%2852704577484%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Houseboat on Alleppey backwaters (Kerala, India 2023) (52704577484).jpg",
+    "attribution": "Paul Arps from The Netherlands (CC BY 2.0, Wikimedia Commons)"
+  },
+  "attr-mahabodhi-temple": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Mahabodhi_Temple_Railing_-_Bodh_Gaya_ASI_Museum_-_12.jpg/1280px-Mahabodhi_Temple_Railing_-_Bodh_Gaya_ASI_Museum_-_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Mahabodhi_Temple_Railing_-_Bodh_Gaya_ASI_Museum_-_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Mahabodhi Temple Railing - Bodh Gaya ASI Museum - 12.jpg",
+    "attribution": "Sumitsurai (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-nalanda": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Monastery_5_-_Nalanda_Mahavihara_%281%29.jpg/1280px-Monastery_5_-_Nalanda_Mahavihara_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Monastery_5_-_Nalanda_Mahavihara_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Monastery 5 - Nalanda Mahavihara (1).jpg",
+    "attribution": "Sumitsurai (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-vishwa-shanti-stupa-rajgir": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Vishwa_Shanti_Stupa%2C_Rajgir_%285601083143%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Vishwa_Shanti_Stupa%2C_Rajgir_%285601083143%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Vishwa Shanti Stupa, Rajgir (5601083143).jpg",
+    "attribution": "Chandan Singh from India (CC BY 2.0, Wikimedia Commons)"
+  },
+  "attr-golghar-patna": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Golghar%2C_Patna.jpg/1280px-Golghar%2C_Patna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Golghar%2C_Patna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Golghar, Patna.jpg",
+    "attribution": "Nandanupadhyay (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-patna-sahib": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Takht_Sri_Patna_Sahib_02.jpg/1280px-Takht_Sri_Patna_Sahib_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Takht_Sri_Patna_Sahib_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Takht Sri Patna Sahib 02.jpg",
+    "attribution": "Shivamsetu (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-vaishali": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Ashoka_pillar_at_Vaishali%2C_Bihar%2C_India.jpg/1280px-Ashoka_pillar_at_Vaishali%2C_Bihar%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Ashoka_pillar_at_Vaishali%2C_Bihar%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Ashoka pillar at Vaishali, Bihar, India.jpg",
+    "attribution": "Bpilgrim (talk · contribs) (CC BY-SA 2.5, Wikimedia Commons)"
+  },
+  "attr-pawapuri": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Jal_Mandir_-_Pawapuri_02.jpg/1280px-Jal_Mandir_-_Pawapuri_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Jal_Mandir_-_Pawapuri_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Jal Mandir - Pawapuri 02.jpg",
+    "attribution": "Sumitsurai (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-valmiki-national-park": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Madanpur_Jungle_Bagaha%2C_Champaran.jpg/1280px-Madanpur_Jungle_Bagaha%2C_Champaran.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Madanpur_Jungle_Bagaha%2C_Champaran.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Madanpur Jungle Bagaha, Champaran.jpg",
+    "attribution": "Praanshu (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-kesaria-stupa": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Kesariya_Stupa_-kesariya-_east_champaran-_Bihar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Kesariya_Stupa_-kesariya-_east_champaran-_Bihar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Kesariya Stupa -kesariya- east champaran- Bihar.jpg",
+    "attribution": "Monukr01 (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-barabar-caves": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Sudama_and_Lomas_Rishi_Caves_at_Barabar%2C_Bihar%2C_1870.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Sudama_and_Lomas_Rishi_Caves_at_Barabar%2C_Bihar%2C_1870.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Sudama and Lomas Rishi Caves at Barabar, Bihar, 1870.jpg",
+    "attribution": "Thomas Fraser Peppé (Public domain, Wikimedia Commons)"
+  },
+  "attr-khajuraho": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Homosexuality_in_Khajuraho_sculpture.jpg/1280px-Homosexuality_in_Khajuraho_sculpture.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Homosexuality_in_Khajuraho_sculpture.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Homosexuality in Khajuraho sculpture.jpg",
+    "attribution": "Dey.sandip (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-sanchi-stupa": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Buddha_Statue%2C_Sanchi_01.jpg/1280px-Buddha_Statue%2C_Sanchi_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Buddha_Statue%2C_Sanchi_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Buddha Statue, Sanchi 01.jpg",
+    "attribution": "Bernard Gagnon (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-bhimbetka": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Rock_Shelter_3%2C_Bhimbetka_03.jpg/1280px-Rock_Shelter_3%2C_Bhimbetka_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Rock_Shelter_3%2C_Bhimbetka_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Rock Shelter 3, Bhimbetka 03.jpg",
+    "attribution": "Bernard Gagnon (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-omkareshwar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Narmada_river_Omkareshwar_M.P_India.jpg/1280px-Narmada_river_Omkareshwar_M.P_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/Narmada_river_Omkareshwar_M.P_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Narmada river Omkareshwar M.P India.jpg",
+    "attribution": "Sudha Kulkarni (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-orchha": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Chhatris_on_the_bank_of_the_Betwa_River%2C_Orchha%2C_Madhya_Pradesh.jpg/1280px-Chhatris_on_the_bank_of_the_Betwa_River%2C_Orchha%2C_Madhya_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/Chhatris_on_the_bank_of_the_Betwa_River%2C_Orchha%2C_Madhya_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Chhatris on the bank of the Betwa River, Orchha, Madhya Pradesh.jpg",
+    "attribution": "Jonathan Freundlich (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-gwalior-fort": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/0121521_Mughal_Empire_Prison_and_Torture_Chambers%2C_Man_Singh_Palace%2C_Gwalior_Fort_Madhya_Pradesh_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/0121521_Mughal_Empire_Prison_and_Torture_Chambers%2C_Man_Singh_Palace%2C_Gwalior_Fort_Madhya_Pradesh_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:0121521 Mughal Empire Prison and Torture Chambers, Man Singh Palace, Gwalior Fort Madhya Pradesh 02.jpg",
+    "attribution": "Ms Sarah Welch (CC0, Wikimedia Commons)"
+  },
+  "attr-pachmarhi": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Bison_lodge_museum.jpg/1280px-Bison_lodge_museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Bison_lodge_museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Bison lodge museum.jpg",
+    "attribution": "Jaarvis 1997 (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-kanha-national-park": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Royal_Bengal_Tiger_Kanha.JPG/1280px-Royal_Bengal_Tiger_Kanha.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Royal_Bengal_Tiger_Kanha.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Royal Bengal Tiger Kanha.JPG",
+    "attribution": "Dey.sandip (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-bandhavgarh": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Bengal_tiger_in_Bandhavgarh_National_Park_01.jpg/1280px-Bengal_tiger_in_Bandhavgarh_National_Park_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Bengal_tiger_in_Bandhavgarh_National_Park_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Bengal tiger in Bandhavgarh National Park 01.jpg",
+    "attribution": "Bernard Gagnon (CC BY 4.0, Wikimedia Commons)"
+  },
+  "attr-pench-national-park": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Indian_scops_owls_%28Otus_bakkamoena%29_male_on_right.jpg/1280px-Indian_scops_owls_%28Otus_bakkamoena%29_male_on_right.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Indian_scops_owls_%28Otus_bakkamoena%29_male_on_right.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Indian scops owls (Otus bakkamoena) male on right.jpg",
+    "attribution": "Charles J. Sharp (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-bhedaghat": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Bhedaghat_%28Marble_Rocks%29_Near_Jabalpur.jpg/1280px-Bhedaghat_%28Marble_Rocks%29_Near_Jabalpur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Bhedaghat_%28Marble_Rocks%29_Near_Jabalpur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Bhedaghat (Marble Rocks) Near Jabalpur.jpg",
+    "attribution": "Anshikasjv12 (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-chitrakoot": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Chitrakoot_%284750024971%29.jpg/1280px-Chitrakoot_%284750024971%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Chitrakoot_%284750024971%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Chitrakoot (4750024971).jpg",
+    "attribution": "vaticanus (CC BY 2.0, Wikimedia Commons)"
+  },
+  "attr-red-fort": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Red_Fort_in_Delhi_03-2016_img3.jpg/1280px-Red_Fort_in_Delhi_03-2016_img3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Red_Fort_in_Delhi_03-2016_img3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Red Fort in Delhi 03-2016 img3.jpg",
+    "attribution": "A.Savin (FAL, Wikimedia Commons)"
+  },
+  "attr-qutub-minar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/View_of_Qutub_Minar_%283%29.jpg/1280px-View_of_Qutub_Minar_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/View_of_Qutub_Minar_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:View of Qutub Minar (3).jpg",
+    "attribution": "Syed Sajidul Islam (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-humayuns-tomb": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/20191205_Grobowiec_Humajuna_w_Delhi_1055_6794.jpg/1280px-20191205_Grobowiec_Humajuna_w_Delhi_1055_6794.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/20191205_Grobowiec_Humajuna_w_Delhi_1055_6794.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:20191205 Grobowiec Humajuna w Delhi 1055 6794.jpg",
+    "attribution": "Jakub Hałun (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-india-gate": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/India_Gate_1_%28New_Delhi%29.jpg/1280px-India_Gate_1_%28New_Delhi%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/India_Gate_1_%28New_Delhi%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:India Gate 1 (New Delhi).jpg",
+    "attribution": "Subeesh Balan സുഭീഷ് ബാലൻ (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-lotus-temple": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Lotus_Temple_in_New_Delhi_03-2016.jpg/1280px-Lotus_Temple_in_New_Delhi_03-2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Lotus_Temple_in_New_Delhi_03-2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Lotus Temple in New Delhi 03-2016.jpg",
+    "attribution": "A.Savin (FAL, Wikimedia Commons)"
+  },
+  "attr-akshardham": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Akshardham_Delhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Akshardham_Delhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Akshardham Delhi.jpg",
+    "attribution": "Swaminarayan Sanstha (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-jama-masjid": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Jama_Masjid%2C_Delhi.jpg/1280px-Jama_Masjid%2C_Delhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Jama_Masjid%2C_Delhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Jama Masjid, Delhi.jpg",
+    "attribution": "Muhammad Mahdi Karim (GFDL 1.2, Wikimedia Commons)"
+  },
+  "attr-chandni-chowk": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/View_of_Chandni_Chowk%2C_Old_Delhi%2C_India_-_September_2014.jpg/1280px-View_of_Chandni_Chowk%2C_Old_Delhi%2C_India_-_September_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/View_of_Chandni_Chowk%2C_Old_Delhi%2C_India_-_September_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:View of Chandni Chowk, Old Delhi, India - September 2014.jpg",
+    "attribution": "Rickard Törnblad (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-lodhi-garden": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Tomb_of_Mohammed_Shah_%28Lodhi_Garden%29.JPG/1280px-Tomb_of_Mohammed_Shah_%28Lodhi_Garden%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Tomb_of_Mohammed_Shah_%28Lodhi_Garden%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Tomb of Mohammed Shah (Lodhi Garden).JPG",
+    "attribution": "Lucido22 (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-purana-qila": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Purana_Qila_in_Delhi_03-2016_img1.jpg/1280px-Purana_Qila_in_Delhi_03-2016_img1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/Purana_Qila_in_Delhi_03-2016_img1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Purana Qila in Delhi 03-2016 img1.jpg",
+    "attribution": "A.Savin (FAL, Wikimedia Commons)"
+  },
+  "attr-national-museum": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/India_national_museum_01.jpg/1280px-India_national_museum_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ad/India_national_museum_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:India national museum 01.jpg",
+    "attribution": "Miya.m (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-rashtrapati-bhavan": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Rashtrapati_Bhavan-Delhi-India4445.JPG/1280px-Rashtrapati_Bhavan-Delhi-India4445.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Rashtrapati_Bhavan-Delhi-India4445.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Rashtrapati Bhavan-Delhi-India4445.JPG",
+    "attribution": "Diego Delso (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-agrasen-ki-baoli": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Agrasen_Ki_Baoli-New_Delhi-Delhi-DSC02.jpg/1280px-Agrasen_Ki_Baoli-New_Delhi-Delhi-DSC02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Agrasen_Ki_Baoli-New_Delhi-Delhi-DSC02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Agrasen Ki Baoli-New Delhi-Delhi-DSC02.jpg",
+    "attribution": "Vi.vipin (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-hauz-khas": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Hauz_Khas_Madrasa_complex_%283546778119%29.jpg/1280px-Hauz_Khas_Madrasa_complex_%283546778119%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Hauz_Khas_Madrasa_complex_%283546778119%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Hauz Khas Madrasa complex (3546778119).jpg",
+    "attribution": "Varun Shiv Kapur from New Delhi, India (CC BY 2.0, Wikimedia Commons)"
+  },
+  "attr-garden-five-senses": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Garden_of_Five_Senses_Flower_Bud.jpg/1280px-Garden_of_Five_Senses_Flower_Bud.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Garden_of_Five_Senses_Flower_Bud.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Garden of Five Senses Flower Bud.jpg",
+    "attribution": "Pallav.journo (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-taj-mahal": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/The_Taj_Mahal_in_the_morning%2C_Agra%2C_Uttar_Pradesh%2C_India.jpg/1280px-The_Taj_Mahal_in_the_morning%2C_Agra%2C_Uttar_Pradesh%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/The_Taj_Mahal_in_the_morning%2C_Agra%2C_Uttar_Pradesh%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:The Taj Mahal in the morning, Agra, Uttar Pradesh, India.jpg",
+    "attribution": "Dan Searle (CC BY-SA 2.0, Wikimedia Commons)"
+  },
+  "attr-agra-fort": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Agra_Fort%2C_inner_Amar_Singh_gate_-_Anvit_1Aa.jpg/1280px-Agra_Fort%2C_inner_Amar_Singh_gate_-_Anvit_1Aa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Agra_Fort%2C_inner_Amar_Singh_gate_-_Anvit_1Aa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Agra Fort, inner Amar Singh gate - Anvit 1Aa.jpg",
+    "attribution": "Anvitj (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-fatehpur-sikri": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg/1280px-Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Fatehput Sikiri Buland Darwaza gate 2010.jpg",
+    "attribution": "Marcin Białek (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-kashi-vishwanath": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Ganga_Aarti_in_evening_at_Dashashwamedh_ghat%2C_Varanasi.jpg/1280px-Ganga_Aarti_in_evening_at_Dashashwamedh_ghat%2C_Varanasi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Ganga_Aarti_in_evening_at_Dashashwamedh_ghat%2C_Varanasi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Ganga Aarti in evening at Dashashwamedh ghat, Varanasi.jpg",
+    "attribution": "Sujay25 (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-sarnath": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/The_Dhamek_Stupa_%2C_500_CE_%2CSarnath%2C_Varanasi_Uttar_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/The_Dhamek_Stupa_%2C_500_CE_%2CSarnath%2C_Varanasi_Uttar_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:The Dhamek Stupa , 500 CE ,Sarnath, Varanasi Uttar Pradesh.jpg",
+    "attribution": "SpeakingArch (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-triveni-sangam": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Prayagraj_Sangam_2.jpg/1280px-Prayagraj_Sangam_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/Prayagraj_Sangam_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Prayagraj Sangam 2.jpg",
+    "attribution": "Rangan Datta Wiki (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-mathura-vrindavan": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Prem_Mandir_Vrindavan%2C_Mathura%2C_Uttar_Pradesh%2C_India_%282014%29.jpg/1280px-Prem_Mandir_Vrindavan%2C_Mathura%2C_Uttar_Pradesh%2C_India_%282014%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Prem_Mandir_Vrindavan%2C_Mathura%2C_Uttar_Pradesh%2C_India_%282014%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Prem Mandir Vrindavan, Mathura, Uttar Pradesh, India (2014).jpg",
+    "attribution": "Officialamit (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-bara-imambara": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Imambara_inside_the_Residency-Lucknow-Uttar_Pradesh-DSC_0001.jpg/1280px-Imambara_inside_the_Residency-Lucknow-Uttar_Pradesh-DSC_0001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Imambara_inside_the_Residency-Lucknow-Uttar_Pradesh-DSC_0001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Imambara inside the Residency-Lucknow-Uttar Pradesh-DSC 0001.jpg",
+    "attribution": "Dey.sandip (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-chota-imambara": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Chhota_imambara_Lucknow.jpg/1280px-Chhota_imambara_Lucknow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Chhota_imambara_Lucknow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Chhota imambara Lucknow.jpg",
+    "attribution": "Muhammad Mahdi Karim (GFDL 1.2, Wikimedia Commons)"
+  },
+  "attr-jhansi-fort": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Inside_the_Rani_Laxmibai%27s_Jhansi_Fort_in_Jhansi%2C_Uttar_Pradesh_09.jpg/1280px-Inside_the_Rani_Laxmibai%27s_Jhansi_Fort_in_Jhansi%2C_Uttar_Pradesh_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Inside_the_Rani_Laxmibai%27s_Jhansi_Fort_in_Jhansi%2C_Uttar_Pradesh_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Inside the Rani Laxmibai's Jhansi Fort in Jhansi, Uttar Pradesh 09.jpg",
+    "attribution": "Pinakpani (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-kushinagar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Mahaparinirvan_7.jpg/1280px-Mahaparinirvan_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Mahaparinirvan_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Mahaparinirvan 7.jpg",
+    "attribution": "Rangan Datta Wiki (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-dudhwa-national-park": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/SwampDeerDudhwa.jpg/1280px-SwampDeerDudhwa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/SwampDeerDudhwa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:SwampDeerDudhwa.jpg",
+    "attribution": "Abhishek Shastri (CC BY-SA 2.0, Wikimedia Commons)"
+  },
+  "attr-deogarh": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Remains_of_the_Dashavatara_Temple_in_Deogarh%2C_Lalitpur.jpg/1280px-Remains_of_the_Dashavatara_Temple_in_Deogarh%2C_Lalitpur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Remains_of_the_Dashavatara_Temple_in_Deogarh%2C_Lalitpur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Remains of the Dashavatara Temple in Deogarh, Lalitpur.jpg",
+    "attribution": "Work2win (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-shimla": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/The_Ridge_Shimla_3.jpg/1280px-The_Ridge_Shimla_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/The_Ridge_Shimla_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:The Ridge Shimla 3.jpg",
+    "attribution": "Virusism (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-manali": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Beas_river_and_mountains_as_seen_from_Van_Vihar%2C_Manali.jpg/1280px-Beas_river_and_mountains_as_seen_from_Van_Vihar%2C_Manali.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Beas_river_and_mountains_as_seen_from_Van_Vihar%2C_Manali.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Beas river and mountains as seen from Van Vihar, Manali.jpg",
+    "attribution": "Kprateek88 (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-solang-valley": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/A_view_of_solang_valley_on_the_way_to_rohtang_pass.jpg/1280px-A_view_of_solang_valley_on_the_way_to_rohtang_pass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/A_view_of_solang_valley_on_the_way_to_rohtang_pass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:A view of solang valley on the way to rohtang pass.jpg",
+    "attribution": "Shubhanshu at English Wikipedia (Public domain, Wikimedia Commons)"
+  },
+  "attr-rohtang-pass": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Rohtang_pass%2Chimachal_pradesh.jpg/1280px-Rohtang_pass%2Chimachal_pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Rohtang_pass%2Chimachal_pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Rohtang pass,himachal pradesh.jpg",
+    "attribution": "Sai Subhang Boorlagadda (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-dharamshala-mcleodganj": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Tibet_Post_launches_broadsheet_English_language_newspaper.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Tibet_Post_launches_broadsheet_English_language_newspaper.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Tibet Post launches broadsheet English language newspaper.jpg",
+    "attribution": "Dhardhphonya (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-dalhousie-khajjiar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Khajjiar.jpg/1280px-Khajjiar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Khajjiar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Khajjiar.jpg",
+    "attribution": "SriniG (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-spiti-kaza": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Kee_monastery_Spiti_Valley.JPG/1280px-Kee_monastery_Spiti_Valley.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Kee_monastery_Spiti_Valley.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Kee monastery Spiti Valley.JPG",
+    "attribution": "Ksuryawanshi (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-kullu-kasol": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Parvati_valley_near_Kasol%2C_Kullu_district_in_Himachal_01.jpg/1280px-Parvati_valley_near_Kasol%2C_Kullu_district_in_Himachal_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Parvati_valley_near_Kasol%2C_Kullu_district_in_Himachal_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Parvati valley near Kasol, Kullu district in Himachal 01.jpg",
+    "attribution": "Pinakpani (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-kinnaur-kalpa": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Kinnaur_Kailash_from_Kalpa_on_june_2015.jpg/1280px-Kinnaur_Kailash_from_Kalpa_on_june_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Kinnaur_Kailash_from_Kalpa_on_june_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Kinnaur Kailash from Kalpa on june 2015.jpg",
+    "attribution": "Goutam1962 (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-bir-billing": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/BIR_BILLING_PARAGLIDING.jpg/1280px-BIR_BILLING_PARAGLIDING.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/BIR_BILLING_PARAGLIDING.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:BIR BILLING PARAGLIDING.jpg",
+    "attribution": "Kartik mj (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-chamba": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Closer_view_of_architecture_of_Laxminarayan_temple%2C_Chamba_03.jpg/1280px-Closer_view_of_architecture_of_Laxminarayan_temple%2C_Chamba_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Closer_view_of_architecture_of_Laxminarayan_temple%2C_Chamba_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Closer view of architecture of Laxminarayan temple, Chamba 03.jpg",
+    "attribution": "Harvinder Chandigarh (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-tirthan-ghnp": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Tirthan_River.jpg/1280px-Tirthan_River.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Tirthan_River.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Tirthan River.jpg",
+    "attribution": "Vishrutpanday (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-alleppey": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Around_Alappuzha_backwaters_Kerala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Around_Alappuzha_backwaters_Kerala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Around Alappuzha backwaters Kerala.jpg",
+    "attribution": "No machine-readable author provided. Ezeu assumed (based on copyright claims). (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-fort-kochi": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Chinese_fishingnet_kochi.jpg/1280px-Chinese_fishingnet_kochi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/Chinese_fishingnet_kochi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Chinese fishingnet kochi.jpg",
+    "attribution": "Challiyil Eswaramangalath Vipin from Chalakudy, India (CC BY-SA 2.0, Wikimedia Commons)"
+  },
+  "attr-thekkady-periyar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Edapalayam_Palace_in_Thekkady%2C_Periyar_Lake_in_Periyar_Tiger_Reserve.JPG/1280px-Edapalayam_Palace_in_Thekkady%2C_Periyar_Lake_in_Periyar_Tiger_Reserve.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Edapalayam_Palace_in_Thekkady%2C_Periyar_Lake_in_Periyar_Tiger_Reserve.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Edapalayam Palace in Thekkady, Periyar Lake in Periyar Tiger Reserve.JPG",
+    "attribution": "Sibyperiyar (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-kovalam": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/KovalamBeach.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/KovalamBeach.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:KovalamBeach.JPG",
+    "attribution": "Robin klein (CC BY-SA 2.0, Wikimedia Commons)"
+  },
+  "attr-varkala": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Varkala_Beach%2C_Varkala%2C_Kerala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Varkala_Beach%2C_Varkala%2C_Kerala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Varkala Beach, Varkala, Kerala.jpg",
+    "attribution": "Devender Goyal (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-kumarakom": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Kumarakom_lake_resort_entrance.jpg/1280px-Kumarakom_lake_resort_entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Kumarakom_lake_resort_entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Kumarakom lake resort entrance.jpg",
+    "attribution": "നിരക്ഷരൻ (CC BY 3.0, Wikimedia Commons)"
+  },
+  "attr-athirappilly": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/%E0%B4%85%E0%B4%A4%E0%B4%BF%E0%B4%B0%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B4%B3%E0%B5%8D%E0%B4%B3%E0%B4%BF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/%E0%B4%85%E0%B4%A4%E0%B4%BF%E0%B4%B0%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B4%B3%E0%B5%8D%E0%B4%B3%E0%B4%BF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:അതിരപ്പള്ളി.jpg",
+    "attribution": "Arayilpdas at Malayalam Wikipedia (CC BY 2.5, Wikimedia Commons)"
+  },
+  "attr-bekal-fort": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Bekal_fort_kasaragod_05.jpg/1280px-Bekal_fort_kasaragod_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Bekal_fort_kasaragod_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Bekal fort kasaragod 05.jpg",
+    "attribution": "Vijayanrajapuram (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-thrissur": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/%E0%B4%B5%E0%B4%9F%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%81%E0%B4%82%E0%B4%A8%E0%B4%BE%E0%B4%A5%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82-%E0%B4%A4%E0%B5%86%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%87%E0%B4%97%E0%B5%8B%E0%B4%AA%E0%B5%81%E0%B4%B0%E0%B4%82.jpg/1280px-%E0%B4%B5%E0%B4%9F%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%81%E0%B4%82%E0%B4%A8%E0%B4%BE%E0%B4%A5%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82-%E0%B4%A4%E0%B5%86%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%87%E0%B4%97%E0%B5%8B%E0%B4%AA%E0%B5%81%E0%B4%B0%E0%B4%82.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/%E0%B4%B5%E0%B4%9F%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%81%E0%B4%82%E0%B4%A8%E0%B4%BE%E0%B4%A5%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82-%E0%B4%A4%E0%B5%86%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%87%E0%B4%97%E0%B5%8B%E0%B4%AA%E0%B5%81%E0%B4%B0%E0%B4%82.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:വടക്കുംനാഥക്ഷേത്രം-തെക്കേഗോപുരം.jpg",
+    "attribution": "Challiyan at Malayalam Wikipedia (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-kozhikode": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Kappad_Beach.jpg/1280px-Kappad_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Kappad_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Kappad Beach.jpg",
+    "attribution": "SidhardhRamesh (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-vagamon": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Vagamon_Meadow_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Vagamon_Meadow_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Vagamon Meadow 1.jpg",
+    "attribution": "Prasanths (CC BY 3.0, Wikimedia Commons)"
+  },
+  "attr-silent-valley": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Aularches_miliaris-Silent_Valley-2016-08-13-001.jpg/1280px-Aularches_miliaris-Silent_Valley-2016-08-13-001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Aularches_miliaris-Silent_Valley-2016-08-13-001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Aularches miliaris-Silent Valley-2016-08-13-001.jpg",
+    "attribution": "Jeevan Jose, Kerala, India (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-marari-ponmudi": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Ponmudi_hills_2.jpg/1280px-Ponmudi_hills_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Ponmudi_hills_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Ponmudi hills 2.jpg",
+    "attribution": "JVN5871 (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "exp-ganga-aarti": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Ganga_Aarti_at_Varanasi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Ganga_Aarti_at_Varanasi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Ganga Aarti at Varanasi.jpg",
+    "attribution": "Abhishek Dixit Ji (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "exp-kathakali": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/A_kathakali_dancer_prepares.jpg/1280px-A_kathakali_dancer_prepares.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/A_kathakali_dancer_prepares.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:A kathakali dancer prepares.jpg",
+    "attribution": "Evan Silver (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "exp-paragliding": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Paragliding_at_Bir%2C_HP.jpg/1280px-Paragliding_at_Bir%2C_HP.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Paragliding_at_Bir%2C_HP.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Paragliding at Bir, HP.jpg",
+    "attribution": "Original: PanWoyteczekDerivative work: UnpetitproleX (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "exp-houseboat": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Kerala_Houseboat.jpg/1280px-Kerala_Houseboat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Kerala_Houseboat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Kerala Houseboat.jpg",
+    "attribution": "P.K.Niyogi (Public domain, Wikimedia Commons)"
+  },
+  "exp-tiger-safari": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Tiger_in_Kanha_national_park.jpg/1280px-Tiger_in_Kanha_national_park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Tiger_in_Kanha_national_park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Tiger in Kanha national park.jpg",
+    "attribution": "Kalyan Varma (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "exp-madhubani": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Jadupatua_paintings_and_Madhubani_paintings.JPG/1280px-Jadupatua_paintings_and_Madhubani_paintings.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Jadupatua_paintings_and_Madhubani_paintings.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Jadupatua paintings and Madhubani paintings.JPG",
+    "attribution": "Rohini (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "hotel-oberoi-cecil": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Cecil_Oberoi.jpg/1280px-Cecil_Oberoi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Cecil_Oberoi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Cecil Oberoi.jpg",
+    "attribution": "Shyamal (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "hotel-taj-view-agra": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/View_of_Gateway_of_India_Along_with_the_Taj_Palace_Hotel_from_the_Sea.JPG/1280px-View_of_Gateway_of_India_Along_with_the_Taj_Palace_Hotel_from_the_Sea.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/View_of_Gateway_of_India_Along_with_the_Taj_Palace_Hotel_from_the_Sea.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:View of Gateway of India Along with the Taj Palace Hotel from the Sea.JPG",
+    "attribution": "HoneyB (Agra) (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "hotel-bolgatty-kochi": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Bolgatty_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Bolgatty_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Bolgatty Palace.jpg",
+    "attribution": "Renikk (Public domain, Wikimedia Commons)"
+  },
+  "hotel-jehan-numa": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Gohar_Mahal.jpg/1280px-Gohar_Mahal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Gohar_Mahal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Gohar Mahal.jpg",
+    "attribution": "Shivee Aswal Butola (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "hotel-bodhgaya": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Tibet_bell.JPG/1280px-Tibet_bell.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Tibet_bell.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Tibet bell.JPG",
+    "attribution": "Mitesh 12 (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-mahakaleshwar-ujjain": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Mahakal_Temple_Ujjain.JPG/1280px-Mahakal_Temple_Ujjain.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Mahakal_Temple_Ujjain.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Mahakal Temple Ujjain.JPG",
+    "attribution": "LRBurdak (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-mandu": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Gate_in_Mandu_01.jpg/1280px-Gate_in_Mandu_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Gate_in_Mandu_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Gate in Mandu 01.jpg",
+    "attribution": "Bernard Gagnon (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-connaught-place": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Connaught_Place_sunset.jpg/1280px-Connaught_Place_sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Connaught_Place_sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Connaught Place sunset.jpg",
+    "attribution": "Ville Miettinen from Helsinki, Finland (CC BY 2.0, Wikimedia Commons)"
+  },
+  "attr-ayodhya-ram-mandir": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Sarayu_River_night_view%2C_Ayodhya_001.jpg/1280px-Sarayu_River_night_view%2C_Ayodhya_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Sarayu_River_night_view%2C_Ayodhya_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Sarayu River night view, Ayodhya 001.jpg",
+    "attribution": "रूही (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "attr-chitkul": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/A_scenic_view_of_Sangla_valley_Kamru_fort_forests_in_Himachal_India_2015.jpg/1280px-A_scenic_view_of_Sangla_valley_Kamru_fort_forests_in_Himachal_India_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/A_scenic_view_of_Sangla_valley_Kamru_fort_forests_in_Himachal_India_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:A scenic view of Sangla valley Kamru fort forests in Himachal India 2015.jpg",
+    "attribution": "Ashish Gupta from Noida, India (CC BY 2.0, Wikimedia Commons)"
+  },
+  "attr-munnar": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/MunnarTown2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/MunnarTown2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:MunnarTown2.JPG",
+    "attribution": "Aruna at Malayalam Wikipedia (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "attr-wayanad": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Waynad_Bamboo_Road.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Waynad_Bamboo_Road.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Waynad Bamboo Road.jpg",
+    "attribution": "Nitin Pai from India (CC BY 2.0, Wikimedia Commons)"
+  },
+  "state-andhra-pradesh": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/A_View_of_Tirumala_Venkateswara_Temple.JPG/1280px-A_View_of_Tirumala_Venkateswara_Temple.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/A_View_of_Tirumala_Venkateswara_Temple.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:A View of Tirumala Venkateswara Temple.JPG",
+    "attribution": "Adityamadhav83 (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "state-arunachal-pradesh": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Tawang_Monastery_%28Tibetan_Buddhist%29.jpg/1280px-Tawang_Monastery_%28Tibetan_Buddhist%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Tawang_Monastery_%28Tibetan_Buddhist%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Tawang Monastery (Tibetan Buddhist).jpg",
+    "attribution": "Vikramjit Kakati (CC BY-SA 4.0, Wikimedia Commons)"
+  },
+  "state-chhattisgarh": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Chitrakot_waterfalls.JPG/1280px-Chitrakot_waterfalls.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Chitrakot_waterfalls.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Chitrakot waterfalls.JPG",
+    "attribution": "Iamg at English Wikipedia (CC BY-SA 3.0, Wikimedia Commons)"
+  },
+  "state-assam": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Beauty_of_Kaziranga_National_Park.jpg/1000px-Beauty_of_Kaziranga_National_Park.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Beauty_of_Kaziranga_National_Park.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Kaziranga National Park",
+    "attribution": "Wikipedia / Wikimedia Commons (Kaziranga National Park)"
+  },
+  "state-goa": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Front_Elevation_of_Basilica_of_Bom_Jesus.jpg/1000px-Front_Elevation_of_Basilica_of_Bom_Jesus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Front_Elevation_of_Basilica_of_Bom_Jesus.jpg/3840px-Front_Elevation_of_Basilica_of_Bom_Jesus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "title": "Basilica of Bom Jesus",
+    "attribution": "Wikipedia / Wikimedia Commons (Basilica of Bom Jesus)"
+  },
+  "state-gujarat": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Rani_ki_vav_02.jpg/1000px-Rani_ki_vav_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Rani_ki_vav_02.jpg/3840px-Rani_ki_vav_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "title": "Rani ki Vav",
+    "attribution": "Wikipedia / Wikimedia Commons (Rani ki Vav)"
+  },
+  "state-haryana": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Holy_pic_kkr.jpg/1000px-Holy_pic_kkr.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Holy_pic_kkr.jpg/3840px-Holy_pic_kkr.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "title": "Brahma Sarovar",
+    "attribution": "Wikipedia / Wikimedia Commons (Brahma Sarovar)"
+  },
+  "state-jharkhand": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Hundru_Falls%2C_Jharkhand%2C_India_4.jpg/1000px-Hundru_Falls%2C_Jharkhand%2C_India_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Hundru_Falls%2C_Jharkhand%2C_India_4.jpg/3840px-Hundru_Falls%2C_Jharkhand%2C_India_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "title": "Hundru Falls",
+    "attribution": "Wikipedia / Wikimedia Commons (Hundru Falls)"
+  },
+  "state-karnataka": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg/1000px-Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg/3840px-Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "title": "Hampi",
+    "attribution": "Wikipedia / Wikimedia Commons (Hampi)"
+  },
+  "state-maharashtra": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Mumbai_03-2016_30_Gateway_of_India.jpg/1000px-Mumbai_03-2016_30_Gateway_of_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Mumbai_03-2016_30_Gateway_of_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Gateway of India",
+    "attribution": "Wikipedia / Wikimedia Commons (Gateway of India)"
+  },
+  "state-manipur": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/The_Loktak_Lake.jpg/1000px-The_Loktak_Lake.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/The_Loktak_Lake.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Loktak Lake",
+    "attribution": "Wikipedia / Wikimedia Commons (Loktak Lake)"
+  },
+  "state-meghalaya": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/NohKaLikai_Falls_V2_Wiki.jpg/1000px-NohKaLikai_Falls_V2_Wiki.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/NohKaLikai_Falls_V2_Wiki.jpg/3840px-NohKaLikai_Falls_V2_Wiki.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "title": "Nohkalikai Falls",
+    "attribution": "Wikipedia / Wikimedia Commons (Nohkalikai Falls)"
+  },
+  "state-mizoram": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/DowntownAizawl.png/1000px-DowntownAizawl.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/DowntownAizawl.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Aizawl",
+    "attribution": "Wikipedia / Wikimedia Commons (Aizawl)"
+  },
+  "state-nagaland": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Kohima_skyline_from_Bara_Basti_%282024%29.jpg/1000px-Kohima_skyline_from_Bara_Basti_%282024%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Kohima_skyline_from_Bara_Basti_%282024%29.jpg/3840px-Kohima_skyline_from_Bara_Basti_%282024%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "title": "Kohima",
+    "attribution": "Wikipedia / Wikimedia Commons (Kohima)"
+  },
+  "state-odisha": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/1000px-Konarka_Temple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Konarka_Temple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Konark Sun Temple",
+    "attribution": "Wikipedia / Wikimedia Commons (Konark Sun Temple)"
+  },
+  "state-punjab": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/The_Golden_Temple_of_Amrithsar_7.jpg/1000px-The_Golden_Temple_of_Amrithsar_7.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/The_Golden_Temple_of_Amrithsar_7.jpg/3840px-The_Golden_Temple_of_Amrithsar_7.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "title": "Golden Temple",
+    "attribution": "Wikipedia / Wikimedia Commons (Golden Temple)"
+  },
+  "state-rajasthan": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/1000px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Hawa Mahal",
+    "attribution": "Wikipedia / Wikimedia Commons (Hawa Mahal)"
+  },
+  "state-sikkim": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Kangch-Goechala.jpg/1000px-Kangch-Goechala.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Kangch-Goechala.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Gangtok",
+    "attribution": "Wikipedia / Wikimedia Commons (Gangtok)"
+  },
+  "state-tamil-nadu": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg/1000px-Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg/3840px-Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "title": "Brihadisvara Temple",
+    "attribution": "Wikipedia / Wikimedia Commons (Brihadisvara Temple)"
+  },
+  "state-telangana": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Charminar_Hyderabad_1.jpg/1000px-Charminar_Hyderabad_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Charminar_Hyderabad_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Charminar",
+    "attribution": "Wikipedia / Wikimedia Commons (Charminar)"
+  },
+  "state-tripura": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Ujjayanta_palace_Tripura_State_Museum_Agartala_India.jpg/1000px-Ujjayanta_palace_Tripura_State_Museum_Agartala_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Ujjayanta_palace_Tripura_State_Museum_Agartala_India.jpg/3840px-Ujjayanta_palace_Tripura_State_Museum_Agartala_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "title": "Ujjayanta Palace",
+    "attribution": "Wikipedia / Wikimedia Commons (Ujjayanta Palace)"
+  },
+  "state-uttarakhand": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Kedarnath_Temple_in_Rainy_season.jpg/1000px-Kedarnath_Temple_in_Rainy_season.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Kedarnath_Temple_in_Rainy_season.jpg/3840px-Kedarnath_Temple_in_Rainy_season.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "title": "Kedarnath Temple",
+    "attribution": "Wikipedia / Wikimedia Commons (Kedarnath Temple)"
+  },
+  "state-west-bengal": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Victoria_Memorial_situated_in_Kolkata.jpg/1000px-Victoria_Memorial_situated_in_Kolkata.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Victoria_Memorial_situated_in_Kolkata.jpg/3840px-Victoria_Memorial_situated_in_Kolkata.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "title": "Victoria Memorial, Kolkata",
+    "attribution": "Wikipedia / Wikimedia Commons (Victoria Memorial, Kolkata)"
+  },
+  "state-andaman-nicobar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Havelock%2C_Andaman_%26_Nicobar_Islands.JPG/1000px-Havelock%2C_Andaman_%26_Nicobar_Islands.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Havelock%2C_Andaman_%26_Nicobar_Islands.JPG/3840px-Havelock%2C_Andaman_%26_Nicobar_Islands.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "title": "Havelock Island",
+    "attribution": "Wikipedia / Wikimedia Commons (Havelock Island)"
+  },
+  "state-chandigarh": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Chandigarh_Rock_Garden_4.jpg/1000px-Chandigarh_Rock_Garden_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Chandigarh_Rock_Garden_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Rock Garden of Chandigarh",
+    "attribution": "Wikipedia / Wikimedia Commons (Rock Garden of Chandigarh)"
+  },
+  "state-dadra-nagar-haveli-daman-diu": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Diu%2CGujarat%2CIndia_%2837%29.jpg/1000px-Diu%2CGujarat%2CIndia_%2837%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Diu%2CGujarat%2CIndia_%2837%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Diu Fortress",
+    "attribution": "Wikipedia / Wikimedia Commons (Diu Fortress)"
+  },
+  "state-jammu-kashmir": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Dal_Lake_Hazratbal_Srinagar.jpg/1000px-Dal_Lake_Hazratbal_Srinagar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Dal_Lake_Hazratbal_Srinagar.jpg/3840px-Dal_Lake_Hazratbal_Srinagar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "title": "Dal Lake",
+    "attribution": "Wikipedia / Wikimedia Commons (Dal Lake)"
+  },
+  "state-ladakh": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/ISS054-E-7809_-_View_of_Earth_%28cropped%29.jpg/1000px-ISS054-E-7809_-_View_of_Earth_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/ISS054-E-7809_-_View_of_Earth_%28cropped%29.jpg/3840px-ISS054-E-7809_-_View_of_Earth_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "title": "Pangong Tso",
+    "attribution": "Wikipedia / Wikimedia Commons (Pangong Tso)"
+  },
+  "state-lakshadweep": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/A_beach_side_resort_at_Kadmat_Island%2C_Lakshadweep.jpg/1000px-A_beach_side_resort_at_Kadmat_Island%2C_Lakshadweep.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/A_beach_side_resort_at_Kadmat_Island%2C_Lakshadweep.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Lakshadweep",
+    "attribution": "Wikipedia / Wikimedia Commons (Lakshadweep)"
+  },
+  "state-puducherry": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Pondicherry-Rock_beach_aerial_view.jpg/1000px-Pondicherry-Rock_beach_aerial_view.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Pondicherry-Rock_beach_aerial_view.jpg/3840px-Pondicherry-Rock_beach_aerial_view.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "title": "Pondicherry",
+    "attribution": "Wikipedia / Wikimedia Commons (Pondicherry)"
+  }
+}

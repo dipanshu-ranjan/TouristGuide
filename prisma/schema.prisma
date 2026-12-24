@@ -1,0 +1,753 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String   @id @default(cuid())
+  name                String
+  email               String   @unique
+  phone               String?  @unique
+  passwordHash        String
+  role                String   @default("USER") // USER | ADMIN
+  emailVerified       Boolean  @default(false)
+  phoneVerified       Boolean  @default(false)
+  preferredLanguage   String   @default("en")
+  travelPreferences   String?  // JSON string
+  homeCity            String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  itineraries         TravelItinerary[]
+  reviews             Review[]
+  wishlists           Wishlist[]
+  bookings            Booking[]
+  correctionsSubmitted DataCorrection[] @relation("SubmittedCorrections")
+  correctionsReviewed  DataCorrection[] @relation("ReviewedCorrections")
+  updatedStates       State[]          @relation("StateUpdatedBy")
+  updatedAttractions  Attraction[]     @relation("AttractionUpdatedBy")
+  updatedHotels       Hotel[]          @relation("HotelUpdatedBy")
+
+  @@map("users")
+}
+
+model OtpVerification {
+  id         String    @id @default(cuid())
+  target     String    // email or +91 phone number
+  channel    String    // EMAIL | SMS
+  purpose    String    @default("VERIFY") // REGISTER | LOGIN | VERIFY
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  verifiedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([target, channel])
+  @@map("otp_verifications")
+}
+
+model Booking {
+  id                String   @id @default(cuid())
+  bookingReference  String   @unique
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookingType       String   // HOTEL | EXPERIENCE
+  itemTitle         String
+  hotelId           String?
+  experienceId      String?
+  checkInDate       String?
+  checkOutDate      String?
+  guestsCount       Int      @default(2)
+  amountInr         Int
+  currency          String   @default("INR")
+  paymentProvider   String   @default("RAZORPAY")
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  paymentStatus     String   @default("CREATED") // CREATED | PAID | FAILED
+  bookingStatus     String   @default("PENDING_PAYMENT") // PENDING_PAYMENT | CONFIRMED | CANCELLED
+  providerMode      String   @default("TEST") // TEST | LIVE
+  guestName         String
+  guestEmail        String
+  guestPhone        String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([userId])
+  @@index([razorpayOrderId])
+  @@map("bookings")
+}
+
+model State {
+  id                     String    @id @default(cuid())
+  slug                   String    @unique
+  name                   String    @unique
+  code                   String    @unique
+  type                   String    @default("STATE") // STATE | UNION_TERRITORY
+  region                 String
+  capital                String
+  tagline                String
+  heroImage              String
+  heroAttribution        String
+  introduction           String
+  geography              String
+  history                String
+  culture                String
+  languages              String    // JSON array
+  traditionalFood        String    // JSON array of {name, description, vegOrNonVeg}
+  festivals              String    // JSON array of {name, month, description}
+  religiousHighlights    String    // JSON array
+  wildlifeHighlights     String    // JSON array
+  adventureHighlights    String    // JSON array
+  localMarkets           String    // JSON array
+  shopping               String    // JSON array
+  travelSafety           String
+  bestTimeToVisit        String
+  weatherOverview        String
+  suggestedItineraries   String    // JSON array of {title, days, summary, stops[]}
+  officialWebsite        String
+  officialBookingUrl     String?
+  latitude               Float
+  longitude              Float
+  zoomLevel              Int       @default(7)
+  isFeatured             Boolean   @default(true)
+  displayOrder           Int       @default(0)
+
+  // Data governance
+  sourceName             String
+  sourceUrl              String
+  verificationStatus     String    @default("VERIFIED")
+  lastVerifiedAt         DateTime  @default(now())
+  lastUpdatedAt          DateTime  @updatedAt
+  dataType               String    @default("OFFICIAL_CURATED")
+  attribution            String
+  confidenceLevel        String    @default("HIGH")
+  updatedById            String?
+  updatedBy              User?     @relation("StateUpdatedBy", fields: [updatedById], references: [id])
+  createdAt              DateTime  @default(now())
+
+  cities                 City[]
+  destinations           Destination[]
+  attractions            Attraction[]
+  hotels                 Hotel[]
+  transportProviders     TransportProvider[]
+  transportRoutes        TransportRoute[]
+  airports               Airport[]
+  railwayStations        RailwayStation[]
+  busStations            BusStation[]
+  restaurants            Restaurant[]
+  experiences            Experience[]
+  reviews                Review[]
+  wishlists              Wishlist[]
+  statistics             TourismStatistic[]
+
+  @@index([slug])
+  @@index([isFeatured])
+  @@map("states")
+}
+
+model City {
+  id                 String   @id @default(cuid())
+  stateId            String
+  state              State    @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  slug               String   @unique
+  name               String
+  description        String
+  latitude           Float
+  longitude          Float
+  populationInfo     String?
+  bestSeason         String
+  nearestAirport     String?
+  nearestRailway     String?
+  imageUrl           String
+  isPopular          Boolean  @default(false)
+
+  sourceName         String
+  sourceUrl          String
+  verificationStatus String   @default("VERIFIED")
+  lastVerifiedAt     DateTime @default(now())
+  lastUpdatedAt      DateTime @updatedAt
+  attribution        String
+
+  destinations       Destination[]
+  attractions        Attraction[]
+  hotels             Hotel[]
+  airports           Airport[]
+  railwayStations    RailwayStation[]
+  busStations        BusStation[]
+  restaurants        Restaurant[]
+  experiences        Experience[]
+
+  @@index([stateId])
+  @@index([slug])
+  @@map("cities")
+}
+
+model Destination {
+  id                 String   @id @default(cuid())
+  stateId            String
+  state              State    @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  cityId             String?
+  city               City?    @relation(fields: [cityId], references: [id])
+  slug               String   @unique
+  name               String
+  category           String
+  summary            String
+  latitude           Float
+  longitude          Float
+  imageUrl           String
+  bestSeason         String
+  recommendedDays    Int      @default(2)
+  isPopular          Boolean  @default(true)
+
+  sourceName         String
+  sourceUrl          String
+  verificationStatus String   @default("VERIFIED")
+  lastVerifiedAt     DateTime @default(now())
+  lastUpdatedAt      DateTime @updatedAt
+
+  attractions        Attraction[]
+
+  @@index([stateId])
+  @@index([cityId])
+  @@map("destinations")
+}
+
+model Attraction {
+  id                     String   @id @default(cuid())
+  stateId                String
+  state                  State    @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  cityId                 String?
+  city                   City?    @relation(fields: [cityId], references: [id])
+  destinationId          String?
+  destination            Destination? @relation(fields: [destinationId], references: [id])
+  slug                   String   @unique
+  name                   String
+  category               String   // Heritage | Spiritual | Wildlife | Hill Station | Beach | Museum | Market | Architecture | Adventure
+  subCategory            String?
+  isUnesco               Boolean  @default(false)
+  unescoYear             Int?
+  summary                String
+  historicalBackground   String
+  culturalImportance     String
+  fullLocation           String
+  latitude               Float
+  longitude              Float
+  openingHours           String
+  closedOn               String?
+  entryFeeIndian         String
+  entryFeeForeign        String
+  cameraFee              String?
+  photographyRules       String
+  nearestRailwayStation  String
+  nearestRailwayDistKm   Float?
+  nearestAirport         String
+  nearestAirportDistKm   Float?
+  busConnectivity        String
+  metroConnectivity      String?
+  recommendedDuration    String
+  bestSeason             String
+  seasonalAdvisory       String?
+  officialInfoUrl        String
+  officialBookingUrl     String?
+  imageUrl               String
+  gallery                String   // JSON array of {url, caption, attribution}
+  imageAttribution       String
+  nearbyAttractions      String   // JSON array of strings
+  isFeatured             Boolean  @default(false)
+  viewsCount             Int      @default(0)
+
+  // Data governance
+  sourceName             String
+  sourceUrl              String
+  verificationStatus     String   @default("VERIFIED")
+  lastVerifiedAt         DateTime @default(now())
+  lastUpdatedAt          DateTime @updatedAt
+  dataType               String   @default("OFFICIAL_CURATED")
+  attribution            String
+  confidenceLevel        String   @default("HIGH")
+  updatedById            String?
+  updatedBy              User?    @relation("AttractionUpdatedBy", fields: [updatedById], references: [id])
+  createdAt              DateTime @default(now())
+
+  itineraryItems         ItineraryItem[]
+  reviews                Review[]
+  wishlists              Wishlist[]
+
+  @@index([stateId])
+  @@index([cityId])
+  @@index([category])
+  @@index([isFeatured])
+  @@map("attractions")
+}
+
+model Hotel {
+  id                    String   @id @default(cuid())
+  stateId               String
+  state                 State    @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  cityId                String?
+  city                  City?    @relation(fields: [cityId], references: [id])
+  slug                  String   @unique
+  name                  String
+  category              String   // State Tourism | Heritage | Luxury | Eco-Resort | Boutique | Homestay
+  starRating            Int?
+  address               String
+  latitude              Float
+  longitude             Float
+  description           String
+  imageUrl              String
+  imageAttribution      String
+  facilities            String   // JSON array
+  distanceToAttraction  String?
+  indicativePriceMinInr Int?
+  indicativePriceMaxInr Int?
+  priceDisclaimer       String   @default("Indicative published range only; verify live tariff on official website or booking partner.")
+  taxesNote             String   @default("GST (12%–18% as per tariff slab) and local levies may apply.")
+  providerRating        Float?
+  providerReviewCount   Int?
+  availabilityNote      String   @default("Check live availability via official booking link.")
+  officialWebsite       String
+  bookingUrl            String
+  isVerifiedProperty    Boolean  @default(true)
+  isFeatured            Boolean  @default(false)
+
+  sourceName            String
+  sourceUrl             String
+  verificationStatus    String   @default("VERIFIED")
+  lastVerifiedAt        DateTime @default(now())
+  lastUpdatedAt         DateTime @updatedAt
+  dataType              String   @default("VERIFIED_PROPERTY")
+  attribution           String
+  confidenceLevel       String   @default("HIGH")
+  updatedById           String?
+  updatedBy             User?    @relation("HotelUpdatedBy", fields: [updatedById], references: [id])
+  createdAt             DateTime @default(now())
+
+  rooms                 HotelRoom[]
+  reviews               Review[]
+  wishlists             Wishlist[]
+
+  @@index([stateId])
+  @@index([cityId])
+  @@index([category])
+  @@map("hotels")
+}
+
+model HotelRoom {
+  id                String  @id @default(cuid())
+  hotelId           String
+  hotel             Hotel   @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  roomType          String
+  maxGuests         Int     @default(2)
+  bedConfig         String
+  indicativeRateInr Int?
+  taxesAndFeesNote  String
+  amenities         String  // JSON array
+  bookingUrl        String
+
+  @@index([hotelId])
+  @@map("hotel_rooms")
+}
+
+model TransportProvider {
+  id                 String   @id @default(cuid())
+  stateId            String?
+  state              State?   @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  name               String
+  mode               String   // FLIGHT | TRAIN | BUS | METRO | TAXI | RENTAL | FERRY | HOUSEBOAT
+  operatorType       String   // GOVERNMENT | PUBLIC_TRANSIT | VERIFIED_OPERATOR
+  description        String
+  coverageArea       String
+  officialWebsite    String
+  bookingUrl         String
+  contactNote        String?
+  isVerified         Boolean  @default(true)
+
+  sourceName         String
+  sourceUrl          String
+  verificationStatus String   @default("VERIFIED")
+  lastVerifiedAt     DateTime @default(now())
+  lastUpdatedAt      DateTime @updatedAt
+
+  routes             TransportRoute[]
+
+  @@index([stateId])
+  @@index([mode])
+  @@map("transport_providers")
+}
+
+model TransportRoute {
+  id                  String   @id @default(cuid())
+  stateId             String
+  state               State    @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  providerId          String?
+  provider            TransportProvider? @relation(fields: [providerId], references: [id])
+  originName          String
+  destinationName     String
+  mode                String
+  routeSummary        String
+  distanceKm          Float?
+  typicalDurationNote String
+  frequencyNote       String
+  officialScheduleUrl String
+  bookingUrl          String
+  seasonalAdvisory    String?
+
+  sourceName          String
+  sourceUrl           String
+  verificationStatus  String   @default("VERIFIED")
+  lastVerifiedAt      DateTime @default(now())
+  lastUpdatedAt       DateTime @updatedAt
+
+  @@index([stateId])
+  @@index([mode])
+  @@map("transport_routes")
+}
+
+model Airport {
+  id                   String   @id @default(cuid())
+  stateId              String
+  state                State    @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  cityId               String?
+  city                 City?    @relation(fields: [cityId], references: [id])
+  iataCode             String   @unique
+  name                 String
+  airportType          String   // INTERNATIONAL | DOMESTIC
+  latitude             Float
+  longitude            Float
+  officialUrl          String
+  transportConnections String
+  sourceName           String
+  sourceUrl            String
+  lastVerifiedAt       DateTime @default(now())
+
+  @@index([stateId])
+  @@map("airports")
+}
+
+model RailwayStation {
+  id                String   @id @default(cuid())
+  stateId           String
+  state             State    @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  cityId            String?
+  city              City?    @relation(fields: [cityId], references: [id])
+  stationCode       String   @unique
+  name              String
+  zone              String
+  latitude          Float
+  longitude         Float
+  majorConnections  String
+  officialUrl       String
+  sourceName        String
+  sourceUrl         String
+  lastVerifiedAt    DateTime @default(now())
+
+  @@index([stateId])
+  @@map("railway_stations")
+}
+
+model BusStation {
+  id             String   @id @default(cuid())
+  stateId        String
+  state          State    @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  cityId         String?
+  city           City?    @relation(fields: [cityId], references: [id])
+  name           String
+  operator       String
+  latitude       Float
+  longitude      Float
+  majorRoutes    String
+  officialUrl    String
+  sourceName     String
+  sourceUrl      String
+  lastVerifiedAt DateTime @default(now())
+
+  @@index([stateId])
+  @@map("bus_stations")
+}
+
+model Restaurant {
+  id                    String   @id @default(cuid())
+  stateId               String
+  state                 State    @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  cityId                String?
+  city                  City?    @relation(fields: [cityId], references: [id])
+  name                  String
+  cuisineType           String
+  specialtyDishes       String   // JSON array
+  priceRange            String
+  address               String
+  latitude              Float
+  longitude             Float
+  heritageNote          String?
+  officialUrl           String?
+  sourceName            String
+  sourceUrl             String
+  verificationStatus    String   @default("VERIFIED")
+  lastVerifiedAt        DateTime @default(now())
+
+  @@index([stateId])
+  @@map("restaurants")
+}
+
+model Experience {
+  id                 String   @id @default(cuid())
+  stateId            String
+  state              State    @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  cityId             String?
+  city               City?    @relation(fields: [cityId], references: [id])
+  slug               String   @unique
+  title              String
+  category           String   // ADVENTURE | CULTURAL | SPIRITUAL | WELLNESS | WILDLIFE | CULINARY | HERITAGE_WALK
+  duration           String
+  bestSeason         String
+  indicativeCostInr  Int?
+  safetyAdvisory     String?
+  description        String
+  imageUrl           String
+  imageAttribution   String
+  officialBookingUrl String
+  isFeatured         Boolean  @default(false)
+
+  sourceName         String
+  sourceUrl          String
+  verificationStatus String   @default("VERIFIED")
+  lastVerifiedAt     DateTime @default(now())
+
+  wishlists          Wishlist[]
+
+  @@index([stateId])
+  @@index([category])
+  @@map("experiences")
+}
+
+model TravelItinerary {
+  id                     String   @id @default(cuid())
+  userId                 String?
+  user                   User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  title                  String
+  shareCode              String   @unique
+  startingCity           String
+  destinationStates      String   // JSON array of state slugs
+  startDate              String
+  endDate                String
+  travelersCount         Int      @default(2)
+  totalBudgetInr         Int
+  interests              String   // JSON array
+  preferredTransport     String
+  hotelCategory          String
+  estimatedTransportInr  Int
+  estimatedStayInr       Int
+  estimatedFoodInr       Int
+  estimatedEntryInr      Int
+  estimatedTotalInr      Int
+  disclaimerNote         String   @default("Estimated itinerary costs based on indicative averages; verify live tariffs before booking.")
+  isPublic               Boolean  @default(false)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  days                   ItineraryDay[]
+
+  @@index([userId])
+  @@index([shareCode])
+  @@map("travel_itineraries")
+}
+
+model ItineraryDay {
+  id          String   @id @default(cuid())
+  itineraryId String
+  itinerary   TravelItinerary @relation(fields: [itineraryId], references: [id], onDelete: Cascade)
+  dayNumber   Int
+  title       String
+  dateLabel   String
+  cityName    String
+  summary     String
+
+  items       ItineraryItem[]
+
+  @@index([itineraryId])
+  @@map("itinerary_days")
+}
+
+model ItineraryItem {
+  id              String   @id @default(cuid())
+  dayId           String
+  day             ItineraryDay @relation(fields: [dayId], references: [id], onDelete: Cascade)
+  sortOrder       Int
+  attractionId    String?
+  attraction    Attraction? @relation(fields: [attractionId], references: [id], onDelete: SetNull)
+  title           String
+  category        String
+  startTime       String
+  durationMinutes Int      @default(90)
+  notes           String?
+  latitude        Float?
+  longitude       Float?
+  estimatedCostInr Int     @default(0)
+
+  @@index([dayId])
+  @@map("itinerary_items")
+}
+
+model Review {
+  id                 String   @id @default(cuid())
+  userId             String
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attractionId       String?
+  attraction         Attraction? @relation(fields: [attractionId], references: [id], onDelete: Cascade)
+  hotelId            String?
+  hotel              Hotel?   @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  stateId            String?
+  state              State?   @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  rating             Int
+  title              String
+  comment            String
+  visitDate          String
+  isVerifiedVisit    Boolean  @default(false)
+  verificationMethod String?  // USER_DECLARATION_CHECKED | TICKET_REF_PROVIDED
+  status             String   @default("APPROVED") // APPROVED | PENDING | REJECTED
+  createdAt          DateTime @default(now())
+
+  @@index([attractionId])
+  @@index([hotelId])
+  @@index([stateId])
+  @@map("reviews")
+}
+
+model Wishlist {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  itemType     String   // ATTRACTION | HOTEL | EXPERIENCE | STATE
+  attractionId String?
+  attraction   Attraction? @relation(fields: [attractionId], references: [id], onDelete: Cascade)
+  hotelId      String?
+  hotel        Hotel?   @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  experienceId String?
+  experience   Experience? @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+  stateId      String?
+  state        State?   @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  notes        String?
+  createdAt    DateTime @default(now())
+
+  @@index([userId])
+  @@map("wishlists")
+}
+
+model BookingExternalLink {
+  id           String   @id @default(cuid())
+  entityType   String   // ATTRACTION | HOTEL | TRANSPORT | EXPERIENCE
+  entityId     String
+  providerName String
+  url          String
+  linkType     String   // OFFICIAL_PORTAL | GOVERNMENT_BOOKING | SAFARI_PERMIT | HOUSEBOAT_ACCREDITED
+  disclaimer   String
+  clicksCount  Int      @default(0)
+
+  @@index([entityType, entityId])
+  @@map("bookings_external_links")
+}
+
+model DataSource {
+  id             String   @id @default(cuid())
+  code           String   @unique
+  name           String
+  category       String   // GOVERNMENT | HERITAGE | TRANSPORT | MAPS | OPEN_DATA | WEATHER | HOTEL
+  baseUrl        String
+  licenseInfo    String
+  attributionText String
+  syncMethod     String   // API | OPEN_DATA | OFFICIAL_PORTAL | CURATED_VERIFIED
+  syncFrequency  String
+  status         String   @default("ACTIVE") // ACTIVE | CONFIG_REQUIRED | DEGRADED
+  lastSyncedAt   DateTime?
+  lastVerifiedAt DateTime @default(now())
+  notes          String?
+
+  syncLogs       SynchronizationLog[]
+
+  @@map("data_sources")
+}
+
+model SynchronizationLog {
+  id               String     @id @default(cuid())
+  dataSourceId     String
+  dataSource       DataSource @relation(fields: [dataSourceId], references: [id], onDelete: Cascade)
+  status           String     // SUCCESS | PARTIAL | FAILED | SKIPPED
+  recordsProcessed Int        @default(0)
+  recordsUpdated   Int        @default(0)
+  message          String
+  startedAt        DateTime   @default(now())
+  completedAt      DateTime?
+
+  @@index([dataSourceId])
+  @@map("synchronization_logs")
+}
+
+model TourismStatistic {
+  id                    String   @id @default(cuid())
+  stateId               String
+  state                 State    @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  year                  Int
+  domesticVisits        Int
+  foreignVisits         Int
+  totalVisits           Int
+  growthPercent         Float?
+  categoryBreakdownJson String?
+  sourceName            String
+  sourceUrl             String
+  lastUpdatedAt         DateTime @default(now())
+
+  @@unique([stateId, year])
+  @@map("tourism_statistics")
+}
+
+model DataCorrection {
+  id             String   @id @default(cuid())
+  userId         String?
+  user           User?    @relation("SubmittedCorrections", fields: [userId], references: [id], onDelete: SetNull)
+  entityType     String   // ATTRACTION | HOTEL | STATE | TRANSPORT
+  entityId       String
+  entityName     String
+  fieldName      String
+  suggestedValue String
+  evidenceUrl    String?
+  reason         String
+  status         String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  reviewedById   String?
+  reviewedBy     User?    @relation("ReviewedCorrections", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewNote     String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([status])
+  @@map("data_corrections")
+}
+
+model NewsletterSubscriber {
+  id              String   @id @default(cuid())
+  email           String   @unique
+  preferredRegion String?
+  createdAt       DateTime @default(now())
+
+  @@map("newsletter_subscribers")
+}
+
+model TravelCircuit {
+  id                   String   @id @default(cuid())
+  slug                 String   @unique
+  title                String
+  subtitle             String
+  durationDays         Int
+  statesJson           String   // JSON array of state names
+  highlightsJson       String   // JSON array of attraction names
+  description          String
+  imageUrl             String
+  imageAttribution     String
+  bestSeason           String
+  officialReferenceUrl String
+
+  @@map("travel_circuits")
+}

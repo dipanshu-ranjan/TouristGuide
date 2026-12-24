@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --bg-primary: #faf7f0;
+  --bg-secondary: #ede4d3;
+  --bg-card: #ffffff;
+  --text-primary: #0a2017;
+  --text-secondary: #365245;
+  --accent-forest: #153d2c;
+  --accent-gold: #c89b3c;
+  --border-subtle: rgba(21, 61, 44, 0.12);
+}
+
+.dark {
+  --bg-primary: #07140e;
+  --bg-secondary: #0d2219;
+  --bg-card: #102a1f;
+  --text-primary: #f5efe6;
+  --text-secondary: #b7cbbd;
+  --accent-forest: #4e8d70;
+  --accent-gold: #e7ca7d;
+  --border-subtle: rgba(231, 202, 125, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(250, 247, 240, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+
+  .dark .glass-panel {
+    background: rgba(10, 32, 23, 0.78);
+    border: 1px solid rgba(231, 202, 125, 0.18);
+  }
+
+  .glass-dark {
+    background: rgba(10, 32, 23, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(231, 202, 125, 0.24);
+  }
+
+  .luxury-gradient {
+    background: linear-gradient(135deg, #0a2017 0%, #153d2c 55%, #1d513b 100%);
+  }
+
+  .gold-shimmer {
+    background: linear-gradient(90deg, #c89b3c 0%, #e7ca7d 50%, #c89b3c 100%);
+  }
+}
+
+/* Leaflet map polish */
+.leaflet-container {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px !important;
+  box-shadow: 0 18px 40px rgba(10, 32, 23, 0.22) !important;
+}
+
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background: #102a1f !important;
+  color: #f5efe6 !important;
+}

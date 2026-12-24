@@ -1,0 +1,47 @@
+export const ALL_INDIA_STATE_OPTIONS: {
+  slug: string;
+  name: string;
+  type: "STATE" | "UNION_TERRITORY";
+  isFlagship?: boolean;
+}[] = [
+  { slug: "bihar", name: "Bihar", type: "STATE", isFlagship: true },
+  { slug: "madhya-pradesh", name: "Madhya Pradesh", type: "STATE", isFlagship: true },
+  { slug: "delhi", name: "Delhi (UT)", type: "UNION_TERRITORY", isFlagship: true },
+  { slug: "uttar-pradesh", name: "Uttar Pradesh", type: "STATE", isFlagship: true },
+  { slug: "himachal-pradesh", name: "Himachal Pradesh", type: "STATE", isFlagship: true },
+  { slug: "kerala", name: "Kerala", type: "STATE", isFlagship: true },
+  { slug: "andhra-pradesh", name: "Andhra Pradesh", type: "STATE" },
+  { slug: "arunachal-pradesh", name: "Arunachal Pradesh", type: "STATE" },
+  { slug: "assam", name: "Assam", type: "STATE" },
+  { slug: "chhattisgarh", name: "Chhattisgarh", type: "STATE" },
+  { slug: "goa", name: "Goa", type: "STATE" },
+  { slug: "gujarat", name: "Gujarat", type: "STATE" },
+  { slug: "haryana", name: "Haryana", type: "STATE" },
+  { slug: "jharkhand", name: "Jharkhand", type: "STATE" },
+  { slug: "karnataka", name: "Karnataka", type: "STATE" },
+  { slug: "maharashtra", name: "Maharashtra", type: "STATE" },
+  { slug: "manipur", name: "Manipur", type: "STATE" },
+  { slug: "meghalaya", name: "Meghalaya", type: "STATE" },
+  { slug: "mizoram", name: "Mizoram", type: "STATE" },
+  { slug: "nagaland", name: "Nagaland", type: "STATE" },
+  { slug: "odisha", name: "Odisha", type: "STATE" },
+  { slug: "punjab", name: "Punjab", type: "STATE" },
+  { slug: "rajasthan", name: "Rajasthan", type: "STATE" },
+  { slug: "sikkim", name: "Sikkim", type: "STATE" },
+  { slug: "tamil-nadu", name: "Tamil Nadu", type: "STATE" },
+  { slug: "telangana", name: "Telangana", type: "STATE" },
+  { slug: "tripura", name: "Tripura", type: "STATE" },
+  { slug: "uttarakhand", name: "Uttarakhand", type: "STATE" },
+  { slug: "west-bengal", name: "West Bengal", type: "STATE" },
+  { slug: "andaman-nicobar", name: "Andaman and Nicobar Islands (UT)", type: "UNION_TERRITORY" },
+  { slug: "chandigarh", name: "Chandigarh (UT)", type: "UNION_TERRITORY" },
+  {
+    slug: "dadra-nagar-haveli-daman-diu",
+    name: "Dadra & Nagar Haveli and Daman & Diu (UT)",
+    type: "UNION_TERRITORY",
+  },
+  { slug: "jammu-kashmir", name: "Jammu & Kashmir (UT)", type: "UNION_TERRITORY" },
+  { slug: "ladakh", name: "Ladakh (UT)", type: "UNION_TERRITORY" },
+  { slug: "lakshadweep", name: "Lakshadweep (UT)", type: "UNION_TERRITORY" },
+  { slug: "puducherry", name: "Puducherry (UT)", type: "UNION_TERRITORY" },
+];
