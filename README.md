@@ -29,8 +29,8 @@ npm run dev
 Open `http://localhost:3000`.
 
 ### Seeded Accounts for Testing
-- **Admin Curator:** `admin@touristguideindia.in` / `Admin@India2026`
 - **Traveler:** `ananya.traveler@touristguideindia.in` / `Traveler@India2026`
+- **Admin Curator:** Set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `.env` before running `npm run db:seed` (default hardcoded admin passwords are disabled in production). Update your Admin email and password anytime inside `/admin` -> **Admin Security**.
 
 ## Running Tests & Production Build
 

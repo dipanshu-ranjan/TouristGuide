@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Activity,
   AlertTriangle,
@@ -10,9 +11,13 @@ import {
   ChevronLeft,
   ChevronRight,
   Database,
+  KeyRound,
+  Lock,
+  Mail,
   Plus,
   RefreshCw,
   Search,
+  ShieldAlert,
   ShieldCheck,
   UserCheck,
   Users,
@@ -165,11 +170,32 @@ interface LoginAnalyticsResponse {
   }[];
 }
 
+interface SecurityAuditResponse {
+  admin: {
+    id: string;
+    name: string;
+    email: string | null;
+    emailVerified: boolean;
+  };
+  sessionIssuedAt: string | null;
+  sessionMaxFreshMinutes: number;
+  sessionIsFresh: boolean;
+  logs: {
+    id: string;
+    action: string;
+    status: string;
+    detail: string;
+    ipAddress: string | null;
+    createdAt: string;
+  }[];
+}
+
 export default function AdminDashboardPage() {
-  const { user } = useApp();
+  const router = useRouter();
+  const { user, refreshUser } = useApp();
   const [data, setData] = useState<AdminOverview | null>(null);
   const [tab, setTab] = useState<
-    "users" | "logins" | "attractions" | "hotels" | "sources" | "corrections"
+    "users" | "logins" | "security" | "attractions" | "hotels" | "sources" | "corrections"
   >("users");
   const [msg, setMsg] = useState("");
   const [syncingId, setSyncingId] = useState<string | null>(null);
@@ -185,6 +211,21 @@ export default function AdminDashboardPage() {
   const [loginFilter, setLoginFilter] = useState<"ALL" | "SUCCESS" | "FAILED">("ALL");
   const [loginPage, setLoginPage] = useState(1);
   const [loginData, setLoginData] = useState<LoginAnalyticsResponse | null>(null);
+
+  // Admin credential security state
+  const [securityData, setSecurityData] = useState<SecurityAuditResponse | null>(null);
+  const [secBusy, setSecBusy] = useState(false);
+  const [secMsg, setSecMsg] = useState("");
+  const [secErr, setSecErr] = useState("");
+  const [emailCurrentPwd, setEmailCurrentPwd] = useState("");
+  const [newAdminEmail, setNewAdminEmail] = useState("");
+  const [emailOtp, setEmailOtp] = useState("");
+  const [emailOtpRequested, setEmailOtpRequested] = useState(false);
+  const [passCurrentPwd, setPassCurrentPwd] = useState("");
+  const [newAdminPass, setNewAdminPass] = useState("");
+  const [confirmAdminPass, setConfirmAdminPass] = useState("");
+  const [passOtp, setPassOtp] = useState("");
+  const [passOtpRequested, setPassOtpRequested] = useState(false);
 
   // New Attraction form
   const [newName, setNewName] = useState("");
@@ -234,11 +275,158 @@ export default function AdminDashboardPage() {
     }
   }, [loginPage, loginFilter]);
 
+  const loadSecurity = useCallback(async () => {
+    const res = await fetch("/api/admin/security/audit", { cache: "no-store" });
+    if (res.ok) {
+      setSecurityData(await res.json());
+    }
+  }, []);
+
   useEffect(() => {
     if (user?.role === "ADMIN") {
       load();
+      loadSecurity();
     }
-  }, [user, load]);
+  }, [user, load, loadSecurity]);
+
+  const requestAdminEmailOtp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSecErr("");
+    setSecMsg("");
+    setSecBusy(true);
+    try {
+      const res = await fetch("/api/admin/security/email/request-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          currentPassword: emailCurrentPwd,
+          newEmail: newAdminEmail,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setSecErr(json.error || "Unable to send Email OTP.");
+      } else {
+        setEmailOtpRequested(true);
+        setSecMsg(json.message || "Verification OTP sent to new email.");
+        loadSecurity();
+      }
+    } finally {
+      setSecBusy(false);
+    }
+  };
+
+  const confirmAdminEmailChange = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSecErr("");
+    setSecMsg("");
+    setSecBusy(true);
+    try {
+      const res = await fetch("/api/admin/security/email/confirm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          currentPassword: emailCurrentPwd,
+          newEmail: newAdminEmail,
+          otp: emailOtp,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setSecErr(json.error || "Unable to update admin email.");
+      } else {
+        setSecMsg(json.message || "Admin email updated safely.");
+        setEmailCurrentPwd("");
+        setNewAdminEmail("");
+        setEmailOtp("");
+        setEmailOtpRequested(false);
+        await refreshUser();
+        loadUsers();
+        loadSecurity();
+      }
+    } finally {
+      setSecBusy(false);
+    }
+  };
+
+  const requestAdminPasswordOtp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSecErr("");
+    setSecMsg("");
+    setSecBusy(true);
+    try {
+      const res = await fetch("/api/admin/security/password/request-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword: passCurrentPwd }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setSecErr(json.error || "Unable to send password-change OTP.");
+      } else {
+        setPassOtpRequested(true);
+        setSecMsg(json.message || "OTP sent to admin email.");
+        loadSecurity();
+      }
+    } finally {
+      setSecBusy(false);
+    }
+  };
+
+  const confirmAdminPasswordChange = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSecErr("");
+    setSecMsg("");
+    if (newAdminPass !== confirmAdminPass) {
+      setSecErr("New password and confirmation password do not match.");
+      return;
+    }
+    setSecBusy(true);
+    try {
+      const res = await fetch("/api/admin/security/password/confirm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          currentPassword: passCurrentPwd,
+          newPassword: newAdminPass,
+          otp: passOtp,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setSecErr(json.error || "Unable to change password.");
+      } else {
+        setPassCurrentPwd("");
+        setNewAdminPass("");
+        setConfirmAdminPass("");
+        setPassOtp("");
+        setPassOtpRequested(false);
+        await refreshUser();
+        router.push("/login?next=/admin");
+        router.refresh();
+      }
+    } finally {
+      setSecBusy(false);
+    }
+  };
+
+  const revokeOtherAdminSessions = async () => {
+    setSecErr("");
+    setSecMsg("");
+    setSecBusy(true);
+    try {
+      const res = await fetch("/api/admin/security/audit", { method: "POST" });
+      const json = await res.json();
+      if (!res.ok) {
+        setSecErr(json.error || "Failed to revoke sessions.");
+      } else {
+        setSecMsg(json.message || "Previous admin sessions revoked.");
+        loadSecurity();
+      }
+    } finally {
+      setSecBusy(false);
+    }
+  };
 
   useEffect(() => {
     if (user?.role === "ADMIN") {
@@ -445,6 +633,7 @@ export default function AdminDashboardPage() {
                 id: "logins",
                 label: `Login Analytics (${data.counts.totalSuccessfulLogins ?? 0})`,
               },
+              { id: "security", label: "Admin Security" },
               { id: "attractions", label: `Attractions (${data.attractions.length})` },
               { id: "hotels", label: `Hotels (${data.hotels.length})` },
               { id: "corrections", label: `Corrections (${data.corrections.length})` },
@@ -893,6 +1082,244 @@ export default function AdminDashboardPage() {
                     </div>
                   </div>
                 )}
+              </div>
+            </div>
+          )}
+
+          {tab === "security" && (
+            <div className="space-y-6 text-xs">
+              <div className="p-4 rounded-2xl bg-white dark:bg-forest-900 border flex flex-wrap items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <p className="font-bold text-sm flex items-center gap-2">
+                    <ShieldAlert className="h-4 w-4 text-gold-600" /> Admin Account Protection &
+                    Session Controls
+                  </p>
+                  <p className="opacity-80">
+                    Registered Admin Email: <strong>{securityData?.admin.email || user.email}</strong>{" "}
+                    •{" "}
+                    {securityData?.sessionIsFresh ? (
+                      <span className="text-emerald-700 dark:text-emerald-300 font-semibold">
+                        Fresh authentication verified (&lt; 15 min)
+                      </span>
+                    ) : (
+                      <span className="text-amber-700 dark:text-amber-300 font-semibold">
+                        Session older than 15 min —{" "}
+                        <Link href="/login?next=/admin" className="underline font-bold">
+                          sign in again
+                        </Link>{" "}
+                        before changing email or password.
+                      </span>
+                    )}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={secBusy}
+                  onClick={revokeOtherAdminSessions}
+                  className="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-600 text-white font-bold"
+                >
+                  Revoke All Other Sessions
+                </button>
+              </div>
+
+              {secMsg && (
+                <div className="p-3 rounded-xl bg-emerald-100 text-emerald-900 font-semibold">
+                  {secMsg}
+                </div>
+              )}
+              {secErr && (
+                <div className="p-3 rounded-xl bg-rose-100 text-rose-900 font-semibold">
+                  {secErr}
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Change Admin Email */}
+                <div className="p-6 rounded-2xl bg-white dark:bg-forest-900 border space-y-4">
+                  <div>
+                    <h2 className="font-serif text-xl font-bold flex items-center gap-2">
+                      <Mail className="h-5 w-5 text-gold-600" /> Change Admin Email
+                    </h2>
+                    <p className="opacity-75 mt-1">
+                      Requires current password + 6-digit verification OTP sent to the new email.
+                      Your old email receives a security alert.
+                    </p>
+                  </div>
+
+                  <form onSubmit={requestAdminEmailOtp} className="space-y-3">
+                    <input
+                      type="password"
+                      required
+                      value={emailCurrentPwd}
+                      onChange={(e) => setEmailCurrentPwd(e.target.value)}
+                      placeholder="Current Admin Password"
+                      className="w-full px-3.5 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950"
+                    />
+                    <input
+                      type="email"
+                      required
+                      value={newAdminEmail}
+                      onChange={(e) => setNewAdminEmail(e.target.value)}
+                      placeholder="New Admin Email Address"
+                      className="w-full px-3.5 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950"
+                    />
+                    <button
+                      type="submit"
+                      disabled={secBusy}
+                      className="w-full py-2.5 rounded-xl bg-forest-700 hover:bg-forest-600 text-white font-bold"
+                    >
+                      Send OTP to New Email
+                    </button>
+                  </form>
+
+                  {emailOtpRequested && (
+                    <form onSubmit={confirmAdminEmailChange} className="space-y-3 pt-2 border-t">
+                      <div className="relative">
+                        <KeyRound className="h-4 w-4 text-forest-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <input
+                          type="text"
+                          maxLength={6}
+                          required
+                          value={emailOtp}
+                          onChange={(e) => setEmailOtp(e.target.value)}
+                          placeholder="Enter 6-digit OTP from New Email"
+                          className="w-full pl-9 pr-3 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950 tracking-widest font-bold"
+                        />
+                      </div>
+                      <button
+                        type="submit"
+                        disabled={secBusy}
+                        className="w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold"
+                      >
+                        Verify OTP & Update Admin Email
+                      </button>
+                    </form>
+                  )}
+                </div>
+
+                {/* Change Admin Password */}
+                <div className="p-6 rounded-2xl bg-white dark:bg-forest-900 border space-y-4">
+                  <div>
+                    <h2 className="font-serif text-xl font-bold flex items-center gap-2">
+                      <Lock className="h-5 w-5 text-gold-600" /> Change Admin Password
+                    </h2>
+                    <p className="opacity-75 mt-1">
+                      Requires current password + Email OTP. All active sessions will be signed out
+                      immediately after updating.
+                    </p>
+                  </div>
+
+                  <form onSubmit={requestAdminPasswordOtp} className="space-y-3">
+                    <input
+                      type="password"
+                      required
+                      value={passCurrentPwd}
+                      onChange={(e) => setPassCurrentPwd(e.target.value)}
+                      placeholder="Current Admin Password"
+                      className="w-full px-3.5 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950"
+                    />
+                    <button
+                      type="submit"
+                      disabled={secBusy}
+                      className="w-full py-2.5 rounded-xl bg-forest-700 hover:bg-forest-600 text-white font-bold"
+                    >
+                      Send Verification OTP to Registered Email
+                    </button>
+                  </form>
+
+                  {passOtpRequested && (
+                    <form onSubmit={confirmAdminPasswordChange} className="space-y-3 pt-2 border-t">
+                      <input
+                        type="password"
+                        required
+                        minLength={10}
+                        value={newAdminPass}
+                        onChange={(e) => setNewAdminPass(e.target.value)}
+                        placeholder="New Strong Password (min 10 chars)"
+                        className="w-full px-3.5 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950"
+                      />
+                      <input
+                        type="password"
+                        required
+                        minLength={10}
+                        value={confirmAdminPass}
+                        onChange={(e) => setConfirmAdminPass(e.target.value)}
+                        placeholder="Confirm New Password"
+                        className="w-full px-3.5 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950"
+                      />
+                      <div className="relative">
+                        <KeyRound className="h-4 w-4 text-forest-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <input
+                          type="text"
+                          maxLength={6}
+                          required
+                          value={passOtp}
+                          onChange={(e) => setPassOtp(e.target.value)}
+                          placeholder="Enter 6-digit Email OTP"
+                          className="w-full pl-9 pr-3 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950 tracking-widest font-bold"
+                        />
+                      </div>
+                      <button
+                        type="submit"
+                        disabled={secBusy}
+                        className="w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold"
+                      >
+                        Verify OTP & Update Password (Signs Out All Sessions)
+                      </button>
+                    </form>
+                  )}
+                </div>
+              </div>
+
+              {/* Admin Security Audit Log */}
+              <div className="rounded-2xl border bg-white dark:bg-forest-900 overflow-hidden">
+                <div className="p-4 border-b">
+                  <h2 className="font-serif text-lg font-bold">
+                    Admin Security Audit Log (No Secrets Stored)
+                  </h2>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-sand-100 dark:bg-forest-800 font-bold">
+                      <tr>
+                        <th className="p-3">Timestamp</th>
+                        <th className="p-3">Action</th>
+                        <th className="p-3">Status</th>
+                        <th className="p-3">Details</th>
+                        <th className="p-3">IP</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y">
+                      {!securityData || securityData.logs.length === 0 ? (
+                        <tr>
+                          <td colSpan={5} className="p-5 text-center opacity-75">
+                            No admin credential security events logged yet.
+                          </td>
+                        </tr>
+                      ) : (
+                        securityData.logs.map((log) => (
+                          <tr key={log.id}>
+                            <td className="p-3">{formatDateTime(log.createdAt)}</td>
+                            <td className="p-3 font-mono font-semibold">{log.action}</td>
+                            <td className="p-3">
+                              <span
+                                className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                  log.status === "SUCCESS"
+                                    ? "bg-emerald-100 text-emerald-800"
+                                    : "bg-rose-100 text-rose-800"
+                                }`}
+                              >
+                                {log.status}
+                              </span>
+                            </td>
+                            <td className="p-3">{log.detail}</td>
+                            <td className="p-3 font-mono">{log.ipAddress || "local"}</td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
           )}

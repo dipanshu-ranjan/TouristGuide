@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import bcrypt from "bcryptjs";
@@ -76,14 +77,35 @@ async function main() {
   await prisma.state.deleteMany();
   await prisma.user.deleteMany();
 
-  // 1. Seed Users (Admin + Verified Demo Travelers)
-  const adminPassword = await bcrypt.hash("Admin@India2026", 12);
-  const userPassword = await bcrypt.hash("Traveler@India2026", 12);
+  // 1. Seed Users (Admin credentials sourced safely from environment variables — never hardcoded)
+  const rawAdminEmail =
+    process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase() || "admin@touristguideindia.in";
+  const rawAdminPass = process.env.SEED_ADMIN_PASSWORD?.trim();
+  const isProd = process.env.NODE_ENV === "production";
+
+  if (isProd && !rawAdminPass) {
+    throw new Error(
+      "Refusing to seed default admin in production without SEED_ADMIN_PASSWORD in environment."
+    );
+  }
+
+  const effectiveAdminPass =
+    rawAdminPass || crypto.randomBytes(12).toString("base64url");
+  const adminPassword = await bcrypt.hash(effectiveAdminPass, 12);
+  const demoTravelerPass =
+    process.env.SEED_DEMO_TRAVELER_PASSWORD?.trim() || "Traveler@India2026";
+  const userPassword = await bcrypt.hash(demoTravelerPass, 12);
+
+  if (!rawAdminPass) {
+    console.log(
+      `[seed] Generated random one-time local admin password for ${rawAdminEmail}: ${effectiveAdminPass}`
+    );
+  }
 
   const adminUser = await prisma.user.create({
     data: {
       name: "Tourism Platform Curator",
-      email: "admin@touristguideindia.in",
+      email: rawAdminEmail,
       passwordHash: adminPassword,
       role: "ADMIN",
       emailVerified: true,

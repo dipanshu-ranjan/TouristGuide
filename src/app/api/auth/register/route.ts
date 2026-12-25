@@ -89,6 +89,7 @@ export async function POST(req: NextRequest) {
       name: user.name,
       role: user.role,
       verified: false,
+      tokenVersion: 1,
     });
     await setSessionCookie(token);
 

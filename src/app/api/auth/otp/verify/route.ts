@@ -191,6 +191,7 @@ export async function POST(req: NextRequest) {
         name: user.name,
         role: user.role,
         verified: Boolean(user.emailVerified || user.phoneVerified),
+        tokenVersion: user.tokenVersion,
       });
       await setSessionCookie(token);
     }

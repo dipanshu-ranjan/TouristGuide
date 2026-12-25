@@ -136,6 +136,45 @@ export async function sendBookingConfirmationEmail(params: {
   }
 }
 
+export async function sendAdminSecurityAlertEmail(params: {
+  toEmail: string;
+  subject: string;
+  headline: string;
+  message: string;
+}): Promise<NotificationDeliveryResult> {
+  const transporter = getSmtpTransporter();
+  if (!transporter) {
+    return { sent: false, provider: "SMTP_NOT_CONFIGURED", missingConfig: true };
+  }
+
+  try {
+    const from =
+      process.env.SMTP_FROM?.trim() ||
+      `Tourist Guide India <${process.env.SMTP_USER}>`;
+    await transporter.sendMail({
+      from,
+      to: params.toEmail,
+      subject: params.subject,
+      text: `${params.headline}\n\n${params.message}\n\nTimestamp: ${new Date().toISOString()}`,
+      html: `
+        <div style="font-family:sans-serif;max-width:560px;margin:auto;padding:24px;border:1px solid #d1d5db;border-radius:16px;background:#faf7f0;color:#0a2017;">
+          <h2 style="color:#153d2c;margin-top:0;">${params.headline}</h2>
+          <p style="font-size:14px;line-height:1.6;">${params.message}</p>
+          <p style="font-size:12px;color:#365245;">Time (UTC): ${new Date().toISOString()}</p>
+          <p style="font-size:12px;color:#991b1b;">If you did not perform this change, rotate your credentials and check Admin Security logs immediately.</p>
+        </div>
+      `,
+    });
+    return { sent: true, provider: "SMTP" };
+  } catch (err) {
+    return {
+      sent: false,
+      provider: "SMTP",
+      error: err instanceof Error ? err.message : "Security alert email failed",
+    };
+  }
+}
+
 export async function sendSmsOtp(
   toPhone: string,
   otpCode: string

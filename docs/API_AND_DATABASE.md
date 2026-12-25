@@ -3,7 +3,7 @@
 ## 1. Database Models (`database/prisma/schema.prisma`)
 
 Key relational models managed by Prisma ORM:
-- **Authentication & Security:** `User` (nullable email/phone, `emailVerified`, `role`, `accountStatus`, `lastLoginAt`, `loginCount`), `LoginHistory` (successful/failed login audit timestamps, method, IP — never stores passwords, OTPs, or JWTs), `OtpVerification` (hashed 6-digit OTPs with expiry & attempt limits), `Wishlist`, `Review`, `TravelItinerary`, `ItineraryDay`, `ItineraryItem`, `Booking`.
+- **Authentication & Security:** `User` (nullable email/phone, `emailVerified`, `role`, `accountStatus`, `tokenVersion` for instant session revocation, `lastLoginAt`, `loginCount`), `LoginHistory` (successful/failed login audit timestamps, method, IP — never stores passwords, OTPs, or JWTs), `AdminSecurityAuditLog` (email/password change & session revocation audit trail), `OtpVerification` (hashed 6-digit OTPs with expiry & attempt limits), `Wishlist`, `Review`, `TravelItinerary`, `ItineraryDay`, `ItineraryItem`, `Booking`.
 - **Tourism Content:** `State` (all 28 States + 8 UTs), `City`, `Attraction`, `Hotel`, `HotelRoom`, `Airport`, `RailwayStation`, `BusStation`, `TransportRoute`, `Restaurant`, `Experience`, `TravelCircuit`.
 - **Traceability & Governance:** `DataSource`, `TourismStatistic`, `SynchronizationLog`, `CorrectionSubmission`, `NewsletterSubscriber`.
 
@@ -34,8 +34,12 @@ npm run db:studio     # Open Prisma visual database browser
   - `POST /api/planner/generate`, `GET/POST /api/itineraries`, `DELETE/PATCH /api/itineraries/[id]`
   - `GET/POST/DELETE /api/wishlist`, `POST /api/reviews`, `POST /api/newsletter`, `POST /api/corrections`
   - `GET /api/bookings`, `POST /api/bookings/create-order`, `POST /api/bookings/verify` (Razorpay HMAC signature check).
-- **Admin Governance (`/api/admin/*`, `ADMIN` role + server-side DB verification + CSRF + rate limiting):**
+- **Admin Governance & Security (`/api/admin/*`, `ADMIN` role + server-side DB verification + CSRF + rate limiting):**
   - `GET /api/admin/overview`, `GET / PATCH /api/admin/users` (paginated user search, status control), `GET /api/admin/login-analytics` (daily/weekly trends, failed attempts, audit log), `POST/PATCH/DELETE /api/admin/entities`, `PATCH /api/admin/corrections`, `POST /api/admin/sync`.
+  - **Admin Credential Security (`/api/admin/security/*`, requires fresh login <= 15 mins + current password + Email OTP):**
+    - `GET / POST /api/admin/security/audit` — Audit log & revoke all previous sessions (`tokenVersion` increment).
+    - `POST /api/admin/security/email/request-otp` & `confirm` — Sends OTP to new email, updates email, revokes old sessions, alerts old email.
+    - `POST /api/admin/security/password/request-otp` & `confirm` — Verifies current password + Email OTP, hashes with `bcryptjs`, increments `tokenVersion`, clears sessions, and sends security notification email.
 
 ---
 

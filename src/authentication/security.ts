@@ -99,3 +99,36 @@ export async function recordLoginAttempt(params: {
     },
   });
 }
+
+export function maskEmailForAudit(email?: string | null): string {
+  if (!email || !email.includes("@")) return "unknown";
+  const [local, domain] = email.split("@");
+  const visible = local.slice(0, 2);
+  return `${visible}***@${domain}`;
+}
+
+export async function recordAdminSecurityAudit(params: {
+  adminUserId: string;
+  action:
+    | "EMAIL_CHANGE_OTP_REQUEST"
+    | "EMAIL_CHANGED"
+    | "EMAIL_CHANGE_FAILED"
+    | "PASSWORD_CHANGE_OTP_REQUEST"
+    | "PASSWORD_CHANGED"
+    | "PASSWORD_CHANGE_FAILED"
+    | "SESSIONS_REVOKED";
+  status: "SUCCESS" | "FAILED";
+  detail: string;
+  req: NextRequest;
+}) {
+  await prisma.adminSecurityAuditLog.create({
+    data: {
+      adminUserId: params.adminUserId,
+      action: params.action,
+      status: params.status,
+      detail: params.detail.slice(0, 240),
+      ipAddress: extractClientIp(params.req),
+      userAgent: params.req.headers.get("user-agent")?.slice(0, 200) || null,
+    },
+  });
+}

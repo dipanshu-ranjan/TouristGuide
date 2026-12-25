@@ -6,17 +6,26 @@ export interface SessionPayload {
   name: string;
   role: string;
   verified?: boolean;
+  tokenVersion?: number;
+  iat?: number;
 }
 
 function getJwtSecret() {
-  const secret =
-    process.env.JWT_SECRET ||
-    "incredible-india-tourism-dev-secret-change-in-production-32chars";
-  return new TextEncoder().encode(secret);
+  const envSecret = process.env.JWT_SECRET?.trim();
+  if (envSecret && envSecret.length >= 32) {
+    return new TextEncoder().encode(envSecret);
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("JWT_SECRET environment variable (min 32 chars) is required in production.");
+  }
+  return new TextEncoder().encode("local-development-fallback-secret-min-32-chars");
 }
 
-export async function signSessionToken(payload: SessionPayload): Promise<string> {
-  return new SignJWT({ ...payload })
+export async function signSessionToken(payload: Omit<SessionPayload, "iat">): Promise<string> {
+  return new SignJWT({
+    ...payload,
+    tokenVersion: payload.tokenVersion ?? 1,
+  })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("7d")
@@ -39,6 +48,9 @@ export async function verifySessionToken(
         name: typeof payload.name === "string" ? payload.name : "Traveler",
         role: payload.role,
         verified: Boolean(payload.verified),
+        tokenVersion:
+          typeof payload.tokenVersion === "number" ? payload.tokenVersion : 1,
+        iat: typeof payload.iat === "number" ? payload.iat : undefined,
       };
     }
     return null;

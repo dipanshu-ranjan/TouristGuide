@@ -20,6 +20,7 @@ model User {
   travelPreferences   String?   // JSON string
   homeCity            String?
   accountStatus       String    @default("ACTIVE") // ACTIVE | SUSPENDED
+  tokenVersion        Int       @default(1)
   lastLoginAt         DateTime?
   loginCount          Int       @default(0)
   createdAt           DateTime  @default(now())
@@ -30,6 +31,7 @@ model User {
   wishlists           Wishlist[]
   bookings            Booking[]
   loginHistory        LoginHistory[]
+  adminAuditLogs      AdminSecurityAuditLog[]
   correctionsSubmitted DataCorrection[] @relation("SubmittedCorrections")
   correctionsReviewed  DataCorrection[] @relation("ReviewedCorrections")
   updatedStates       State[]          @relation("StateUpdatedBy")
@@ -55,6 +57,22 @@ model LoginHistory {
   @@index([status, createdAt])
   @@index([createdAt])
   @@map("login_history")
+}
+
+model AdminSecurityAuditLog {
+  id          String   @id @default(cuid())
+  adminUserId String
+  adminUser   User     @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+  action      String   // EMAIL_CHANGE_OTP_REQUEST | EMAIL_CHANGED | EMAIL_CHANGE_FAILED | PASSWORD_CHANGE_OTP_REQUEST | PASSWORD_CHANGED | PASSWORD_CHANGE_FAILED | SESSIONS_REVOKED
+  status      String   // SUCCESS | FAILED
+  detail      String
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+
+  @@index([adminUserId, createdAt])
+  @@index([action, createdAt])
+  @@map("admin_security_audit_logs")
 }
 
 model OtpVerification {
