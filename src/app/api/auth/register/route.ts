@@ -4,12 +4,11 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { hashPassword, setSessionCookie, signSessionToken } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/integrations/cache-rate-limit";
-import { sendEmailOtp, sendSmsOtp } from "@/lib/integrations/notifications";
+import { sendEmailOtp } from "@/lib/integrations/notifications";
 
 const RegisterSchema = z.object({
   name: z.string().trim().min(2).max(80),
-  verificationChannel: z.enum(["EMAIL", "SMS"]).default("EMAIL"),
-  email: z.string().trim().email().toLowerCase().optional().or(z.literal("")),
+  email: z.string().trim().email().toLowerCase(),
   phone: z.string().trim().max(20).optional().or(z.literal("")),
   password: z.string().min(8).max(100),
   homeCity: z.string().trim().max(80).optional(),
@@ -38,37 +37,18 @@ export async function POST(req: NextRequest) {
     const parsed = RegisterSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid input. Name, valid contact, and 8+ character password are required." },
+        { error: "Invalid input. Name, valid email, and 8+ character password are required." },
         { status: 400 }
       );
     }
 
-    const { verificationChannel } = parsed.data;
-    const normalizedEmail = parsed.data.email?.trim()
-      ? parsed.data.email.trim().toLowerCase()
-      : null;
+    const normalizedEmail = parsed.data.email.trim().toLowerCase();
     const normalizedPhone = normalizePhone(parsed.data.phone);
-
-    if (verificationChannel === "EMAIL" && !normalizedEmail) {
-      return NextResponse.json(
-        { error: "Please enter a valid email address for Email OTP verification." },
-        { status: 400 }
-      );
-    }
-    if (
-      verificationChannel === "SMS" &&
-      (!normalizedPhone || !/^\+\d{10,15}$/.test(normalizedPhone))
-    ) {
-      return NextResponse.json(
-        { error: "Please enter a valid mobile number (e.g., 9876543210 or +919876543210)." },
-        { status: 400 }
-      );
-    }
 
     const existing = await prisma.user.findFirst({
       where: {
         OR: [
-          ...(normalizedEmail ? [{ email: normalizedEmail }] : []),
+          { email: normalizedEmail },
           ...(normalizedPhone ? [{ phone: normalizedPhone }] : []),
         ],
       },
@@ -112,33 +92,30 @@ export async function POST(req: NextRequest) {
     });
     await setSessionCookie(token);
 
-    const target = verificationChannel === "EMAIL" ? normalizedEmail! : normalizedPhone!;
+    const target = normalizedEmail;
     const otp = String(crypto.randomInt(100000, 999999));
     const codeHash = await hashPassword(otp);
 
     await prisma.otpVerification.create({
       data: {
         target,
-        channel: verificationChannel,
+        channel: "EMAIL",
         purpose: "REGISTER",
         codeHash,
         expiresAt: new Date(Date.now() + 10 * 60_000),
       },
     });
 
-    const delivery =
-      verificationChannel === "EMAIL"
-        ? await sendEmailOtp(target, otp, "REGISTER")
-        : await sendSmsOtp(target, otp);
+    const delivery = await sendEmailOtp(target, otp, "REGISTER");
 
     return NextResponse.json(
       {
         user,
-        verificationChannel,
+        verificationChannel: "EMAIL",
         target,
         otpSent: delivery.sent,
         verificationNote: delivery.sent
-          ? `6-digit verification OTP sent to ${target}.`
+          ? `6-digit Email OTP sent to ${target}.`
           : delivery.error,
       },
       { status: 201 }

@@ -15,7 +15,6 @@ import {
   Mail,
   MapPin,
   ShieldCheck,
-  Smartphone,
   Sparkles,
 } from "lucide-react";
 import { Tilt3DCard } from "@/components/ui/Tilt3DCard";
@@ -48,8 +47,7 @@ export function WelcomeGate({
 
   const [tab, setTab] = useState<"SIGNUP" | "SIGNIN">("SIGNUP");
 
-  // Single-choice Sign Up method: Email OR Mobile Phone
-  const [signupChannel, setSignupChannel] = useState<"EMAIL" | "SMS">("EMAIL");
+  // Sign Up fields (Email OTP verification)
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -61,12 +59,8 @@ export function WelcomeGate({
   const [identifier, setIdentifier] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
 
-  // OTP state
-  const [otpChannel, setOtpChannel] = useState<"EMAIL" | "SMS">(
-    user?.phone && !user?.email ? "SMS" : "EMAIL"
-  );
-  const [otpTarget, setOtpTarget] = useState(user?.email || user?.phone || "");
-  const [phoneForOtp, setPhoneForOtp] = useState(user?.phone || "");
+  // Email OTP state
+  const [otpTarget, setOtpTarget] = useState(user?.email || "");
   const [emailForOtp, setEmailForOtp] = useState(user?.email || "");
   const [otpCode, setOtpCode] = useState("");
 
@@ -85,9 +79,8 @@ export function WelcomeGate({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name,
-          verificationChannel: signupChannel,
-          email: signupChannel === "EMAIL" ? email : "",
-          phone: signupChannel === "SMS" ? phone : "",
+          email,
+          phone,
           password,
           homeCity,
         }),
@@ -96,14 +89,12 @@ export function WelcomeGate({
       if (!res.ok) {
         setError(data.error || "Sign up failed.");
       } else {
-        setOtpChannel(signupChannel);
-        setOtpTarget(data.target || (signupChannel === "EMAIL" ? email : phone));
+        setOtpTarget(data.target || email);
         setEmailForOtp(email);
-        setPhoneForOtp(phone);
         if (data.otpSent) {
-          setInfoMsg(data.verificationNote || "6-digit OTP sent! Enter it below.");
+          setInfoMsg(data.verificationNote || "6-digit Email OTP sent! Enter it below.");
         } else {
-          setError(data.verificationNote || "OTP provider is not configured in .env yet.");
+          setError(data.verificationNote || "Email SMTP is not configured in .env yet.");
         }
         await refreshUser();
         router.refresh();
@@ -140,18 +131,11 @@ export function WelcomeGate({
     }
   };
 
-  const sendOtp = async (
-    channel: "EMAIL" | "SMS",
-    targetValue: string,
-    purpose: "VERIFY" | "LOGIN"
-  ) => {
+  const sendOtp = async (targetValue: string, purpose: "VERIFY" | "LOGIN") => {
     setError("");
     setInfoMsg("");
-    setOtpChannel(channel);
     if (!targetValue.trim()) {
-      setError(
-        `Please enter your ${channel === "EMAIL" ? "email address" : "mobile number"} first.`
-      );
+      setError("Please enter your email address first.");
       return;
     }
     setBusy(true);
@@ -159,13 +143,13 @@ export function WelcomeGate({
       const res = await fetch("/api/auth/otp/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ channel, target: targetValue.trim(), purpose }),
+        body: JSON.stringify({ channel: "EMAIL", target: targetValue.trim(), purpose }),
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Could not send OTP.");
+        setError(data.error || "Could not send Email OTP.");
       } else {
-        setInfoMsg(data.message || "6-digit OTP sent!");
+        setInfoMsg(data.message || "6-digit Email OTP sent!");
       }
     } finally {
       setBusy(false);
@@ -186,7 +170,7 @@ export function WelcomeGate({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          channel: otpChannel,
+          channel: "EMAIL",
           target: targetValue.trim(),
           otp: otpCode.trim(),
           mode,
@@ -204,7 +188,7 @@ export function WelcomeGate({
     }
   };
 
-  const activeVerifyTarget = otpChannel === "EMAIL" ? emailForOtp || user?.email || "" : phoneForOtp || user?.phone || "";
+  const activeVerifyTarget = emailForOtp || user?.email || "";
 
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-cream-100 dark:bg-forest-950">
@@ -230,9 +214,9 @@ export function WelcomeGate({
             <p className="text-sm sm:text-base text-cream-200/90 max-w-2xl leading-relaxed">
               Tourist Guide India is a full-stack travel discovery & trip-planning platform covering
               all <strong>{totalStates} States & Union Territories</strong> and{" "}
-              <strong>{totalAttractions}+ verified attractions</strong>. Sign up using{" "}
-              <strong>either your Email or your Phone Number OTP</strong> to unlock the platform—and
-              returning travelers can sign straight in anytime.
+              <strong>{totalAttractions}+ verified attractions</strong>. Sign up and verify your{" "}
+              <strong>Email with a 6-digit OTP</strong> to unlock the platform—and returning
+              travelers can sign straight in anytime.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -277,14 +261,12 @@ export function WelcomeGate({
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <span className="text-[11px] font-bold uppercase tracking-wider text-gold-600 dark:text-gold-300">
-                        Step 2 of 2 • OTP Verification
+                        Step 2 of 2 • Email OTP Verification
                       </span>
-                      <h2 className="font-serif text-2xl font-bold mt-0.5">
-                        Verify via {otpChannel === "EMAIL" ? "Email" : "Phone Number"}
-                      </h2>
+                      <h2 className="font-serif text-2xl font-bold mt-0.5">Verify via Email</h2>
                       <p className="text-xs opacity-80 mt-1">
-                        Account saved for <strong>{user.name}</strong>. Verify your{" "}
-                        {otpChannel === "EMAIL" ? "email" : "mobile number"} to unlock the platform.
+                        Account saved for <strong>{user.name}</strong>. Verify your email address
+                        with a 6-digit OTP to unlock the platform.
                       </p>
                     </div>
                     <button
@@ -300,61 +282,21 @@ export function WelcomeGate({
                     </button>
                   </div>
 
-                  {/* Single-choice switcher */}
-                  <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-sand-100 dark:bg-forest-950 text-xs font-bold">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOtpChannel("EMAIL");
-                        setError("");
-                        setInfoMsg("");
-                      }}
-                      className={`py-2 rounded-lg inline-flex items-center justify-center gap-1.5 ${
-                        otpChannel === "EMAIL" ? "bg-forest-700 text-white" : ""
-                      }`}
-                    >
-                      <Mail className="h-3.5 w-3.5" /> Email OTP
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOtpChannel("SMS");
-                        setError("");
-                        setInfoMsg("");
-                      }}
-                      className={`py-2 rounded-lg inline-flex items-center justify-center gap-1.5 ${
-                        otpChannel === "SMS" ? "bg-forest-700 text-white" : ""
-                      }`}
-                    >
-                      <Smartphone className="h-3.5 w-3.5" /> Phone OTP
-                    </button>
-                  </div>
-
                   <div className="flex gap-2 text-xs">
-                    {otpChannel === "EMAIL" ? (
-                      <input
-                        type="email"
-                        value={emailForOtp || user.email || ""}
-                        onChange={(e) => setEmailForOtp(e.target.value)}
-                        placeholder="you@example.com"
-                        className="flex-1 px-3 py-2 rounded-xl border bg-cream-50 dark:bg-forest-950"
-                      />
-                    ) : (
-                      <input
-                        type="tel"
-                        value={phoneForOtp || user.phone || ""}
-                        onChange={(e) => setPhoneForOtp(e.target.value)}
-                        placeholder="+919876543210"
-                        className="flex-1 px-3 py-2 rounded-xl border bg-cream-50 dark:bg-forest-950"
-                      />
-                    )}
+                    <input
+                      type="email"
+                      value={emailForOtp || user.email || ""}
+                      onChange={(e) => setEmailForOtp(e.target.value)}
+                      placeholder="you@example.com"
+                      className="flex-1 px-3 py-2 rounded-xl border bg-cream-50 dark:bg-forest-950"
+                    />
                     <button
                       type="button"
                       disabled={busy}
-                      onClick={() => sendOtp(otpChannel, activeVerifyTarget, "VERIFY")}
+                      onClick={() => sendOtp(activeVerifyTarget, "VERIFY")}
                       className="px-3.5 py-2 rounded-xl bg-forest-700 hover:bg-forest-600 text-white font-bold shrink-0"
                     >
-                      Send OTP
+                      Send Email OTP
                     </button>
                   </div>
 
@@ -432,41 +374,9 @@ export function WelcomeGate({
                   {tab === "SIGNUP" ? (
                     <form onSubmit={handleSignUp} className="space-y-3 text-xs">
                       <p className="opacity-80">
-                        Choose <strong>Email</strong> or <strong>Phone Number</strong> to verify your
-                        account with a 6-digit OTP:
+                        Create your account and receive a <strong>6-digit Email OTP</strong> (phone
+                        OTP is disabled):
                       </p>
-
-                      {/* Clear single-choice option: Email OR Phone Number */}
-                      <div className="grid grid-cols-2 gap-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSignupChannel("EMAIL");
-                            setError("");
-                          }}
-                          className={`py-2 rounded-xl border font-bold inline-flex items-center justify-center gap-1.5 transition-colors ${
-                            signupChannel === "EMAIL"
-                              ? "bg-gold-500 text-forest-950 border-gold-500"
-                              : "bg-cream-50 dark:bg-forest-950"
-                          }`}
-                        >
-                          <Mail className="h-3.5 w-3.5" /> With Email
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSignupChannel("SMS");
-                            setError("");
-                          }}
-                          className={`py-2 rounded-xl border font-bold inline-flex items-center justify-center gap-1.5 transition-colors ${
-                            signupChannel === "SMS"
-                              ? "bg-gold-500 text-forest-950 border-gold-500"
-                              : "bg-cream-50 dark:bg-forest-950"
-                          }`}
-                        >
-                          <Smartphone className="h-3.5 w-3.5" /> With Phone
-                        </button>
-                      </div>
 
                       <input
                         type="text"
@@ -477,25 +387,22 @@ export function WelcomeGate({
                         className="w-full px-3.5 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950"
                       />
 
-                      {signupChannel === "EMAIL" ? (
-                        <input
-                          type="email"
-                          required
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          placeholder="Email Address (OTP will be sent here) *"
-                          className="w-full px-3.5 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950"
-                        />
-                      ) : (
-                        <input
-                          type="tel"
-                          required
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
-                          placeholder="Mobile Number e.g. +919876543210 (OTP via SMS) *"
-                          className="w-full px-3.5 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950"
-                        />
-                      )}
+                      <input
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="Email Address (OTP will be sent here) *"
+                        className="w-full px-3.5 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950"
+                      />
+
+                      <input
+                        type="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="Mobile Number (Optional, no SMS OTP)"
+                        className="w-full px-3.5 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950"
+                      />
 
                       <div className="grid grid-cols-2 gap-2">
                         <input
@@ -524,9 +431,7 @@ export function WelcomeGate({
                         disabled={busy}
                         className="w-full py-3 rounded-xl bg-forest-700 hover:bg-forest-600 text-white font-bold text-sm inline-flex items-center justify-center gap-1.5"
                       >
-                        {busy
-                          ? "Saving Account..."
-                          : `Sign Up & Send ${signupChannel === "EMAIL" ? "Email" : "Phone"} OTP`}
+                        {busy ? "Saving Account..." : "Sign Up & Send Email OTP"}
                         <ArrowRight className="h-4 w-4" />
                       </button>
                     </form>
@@ -564,7 +469,7 @@ export function WelcomeGate({
                               : ""
                           }`}
                         >
-                          Email / Phone OTP
+                          Email OTP
                         </button>
                       </div>
 
@@ -577,7 +482,7 @@ export function WelcomeGate({
                               required
                               value={identifier}
                               onChange={(e) => setIdentifier(e.target.value)}
-                              placeholder="Registered Email or Mobile (+91...)"
+                              placeholder="Registered Email or Mobile"
                               className="w-full pl-9 pr-3 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950"
                             />
                           </div>
@@ -606,44 +511,22 @@ export function WelcomeGate({
                           onSubmit={(e) => verifyOtp(e, otpTarget, "SIGN_IN")}
                           className="space-y-3"
                         >
-                          <div className="grid grid-cols-2 gap-2">
-                            <button
-                              type="button"
-                              onClick={() => setOtpChannel("EMAIL")}
-                              className={`py-1.5 rounded-lg border font-semibold ${
-                                otpChannel === "EMAIL" ? "bg-forest-700 text-white" : ""
-                              }`}
-                            >
-                              Email OTP
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setOtpChannel("SMS")}
-                              className={`py-1.5 rounded-lg border font-semibold ${
-                                otpChannel === "SMS" ? "bg-forest-700 text-white" : ""
-                              }`}
-                            >
-                              Phone OTP
-                            </button>
-                          </div>
                           <div className="flex gap-2">
                             <input
-                              type={otpChannel === "EMAIL" ? "email" : "tel"}
+                              type="email"
                               required
                               value={otpTarget}
                               onChange={(e) => setOtpTarget(e.target.value)}
-                              placeholder={
-                                otpChannel === "EMAIL" ? "you@example.com" : "+919876543210"
-                              }
+                              placeholder="you@example.com"
                               className="flex-1 px-3 py-2 rounded-xl border bg-cream-50 dark:bg-forest-950"
                             />
                             <button
                               type="button"
                               disabled={busy}
-                              onClick={() => sendOtp(otpChannel, otpTarget, "LOGIN")}
+                              onClick={() => sendOtp(otpTarget, "LOGIN")}
                               className="px-3 py-2 rounded-xl bg-forest-700 text-white font-bold"
                             >
-                              Send OTP
+                              Send Email OTP
                             </button>
                           </div>
                           <input

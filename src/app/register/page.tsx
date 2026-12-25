@@ -3,13 +3,12 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, Info, KeyRound, Mail, Smartphone } from "lucide-react";
+import { CheckCircle2, Info, KeyRound, Mail } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
 
 export default function RegisterPage() {
   const router = useRouter();
   const { refreshUser } = useApp();
-  const [verificationChannel, setVerificationChannel] = useState<"EMAIL" | "SMS">("EMAIL");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -34,9 +33,8 @@ export default function RegisterPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name,
-          verificationChannel,
-          email: verificationChannel === "EMAIL" ? email : "",
-          phone: verificationChannel === "SMS" ? phone : "",
+          email,
+          phone,
           password,
           homeCity,
         }),
@@ -46,7 +44,7 @@ export default function RegisterPage() {
         setError(data.error || "Registration failed.");
       } else {
         await refreshUser();
-        setVerifyTarget(data.target || (verificationChannel === "EMAIL" ? email : phone));
+        setVerifyTarget(data.target || email);
         setRegistered(true);
         setOtpNote(data.verificationNote || "");
       }
@@ -63,7 +61,7 @@ export default function RegisterPage() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        channel: verificationChannel,
+        channel: "EMAIL",
         target: verifyTarget,
         purpose: "VERIFY",
       }),
@@ -79,7 +77,7 @@ export default function RegisterPage() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        channel: verificationChannel,
+        channel: "EMAIL",
         target: verifyTarget,
         otp: otpCode,
         mode: "VERIFY_ONLY",
@@ -103,39 +101,8 @@ export default function RegisterPage() {
             <div className="text-center">
               <h1 className="font-serif text-3xl font-bold">Create Traveler Account</h1>
               <p className="text-sm text-forest-700 dark:text-cream-300 mt-1">
-                Choose Email or Phone Number to verify with OTP and unlock Tourist Guide India.
+                Verify your email with a 6-digit OTP to unlock Tourist Guide India.
               </p>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 text-xs font-bold">
-              <button
-                type="button"
-                onClick={() => {
-                  setVerificationChannel("EMAIL");
-                  setError("");
-                }}
-                className={`py-2.5 rounded-xl border inline-flex items-center justify-center gap-1.5 ${
-                  verificationChannel === "EMAIL"
-                    ? "bg-gold-500 text-forest-950 border-gold-500"
-                    : "bg-cream-50 dark:bg-forest-950"
-                }`}
-              >
-                <Mail className="h-4 w-4" /> With Email
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setVerificationChannel("SMS");
-                  setError("");
-                }}
-                className={`py-2.5 rounded-xl border inline-flex items-center justify-center gap-1.5 ${
-                  verificationChannel === "SMS"
-                    ? "bg-gold-500 text-forest-950 border-gold-500"
-                    : "bg-cream-50 dark:bg-forest-950"
-                }`}
-              >
-                <Smartphone className="h-4 w-4" /> With Phone
-              </button>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4 text-sm">
@@ -150,33 +117,32 @@ export default function RegisterPage() {
                 />
               </div>
 
-              {verificationChannel === "EMAIL" ? (
-                <div>
-                  <label className="block text-xs font-semibold mb-1">Email Address</label>
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className="w-full px-3 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950"
-                  />
-                </div>
-              ) : (
-                <div>
-                  <label className="block text-xs font-semibold mb-1">
-                    Mobile Number (for SMS OTP)
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+919876543210"
-                    className="w-full px-3 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950"
-                  />
-                </div>
-              )}
+              <div>
+                <label className="block text-xs font-semibold mb-1">
+                  Email Address (Email OTP will be sent here)
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full px-3 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold mb-1">
+                  Mobile Number (Optional — no SMS OTP)
+                </label>
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+919876543210"
+                  className="w-full px-3 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950"
+                />
+              </div>
 
               <div>
                 <label className="block text-xs font-semibold mb-1">Home City (Optional)</label>
@@ -208,9 +174,7 @@ export default function RegisterPage() {
                 disabled={loading}
                 className="w-full py-3 rounded-xl bg-forest-700 hover:bg-forest-600 text-white font-bold"
               >
-                {loading
-                  ? "Creating Account..."
-                  : `Create Account & Send ${verificationChannel === "EMAIL" ? "Email" : "Phone"} OTP`}
+                {loading ? "Creating Account..." : "Create Account & Send Email OTP"}
               </button>
             </form>
 
@@ -228,9 +192,7 @@ export default function RegisterPage() {
           <div className="space-y-4">
             <div className="text-center">
               <CheckCircle2 className="h-10 w-10 text-emerald-600 mx-auto mb-2" />
-              <h1 className="font-serif text-2xl font-bold">
-                Verify {verificationChannel === "EMAIL" ? "Email" : "Phone"} OTP
-              </h1>
+              <h1 className="font-serif text-2xl font-bold">Verify Email OTP</h1>
               <p className="text-xs opacity-80 mt-1">
                 Account saved for <strong>{verifyTarget}</strong>
               </p>
@@ -246,9 +208,9 @@ export default function RegisterPage() {
             <button
               type="button"
               onClick={resendOtp}
-              className="w-full py-2.5 rounded-xl bg-forest-700 text-white text-xs font-bold"
+              className="w-full py-2.5 rounded-xl bg-forest-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"
             >
-              Resend {verificationChannel === "EMAIL" ? "Email" : "SMS"} OTP
+              <Mail className="h-3.5 w-3.5" /> Resend Email OTP
             </button>
 
             <form onSubmit={verifyOtp} className="space-y-3 text-xs">

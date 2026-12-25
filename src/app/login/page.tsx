@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { KeyRound, Lock, Mail, Smartphone } from "lucide-react";
+import { KeyRound, Lock, Mail } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
 
 export default function LoginPage() {
@@ -13,8 +13,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  // OTP Login state
-  const [otpChannel, setOtpChannel] = useState<"EMAIL" | "SMS">("EMAIL");
+  // Email OTP Login state
   const [otpTarget, setOtpTarget] = useState("");
   const [otpCode, setOtpCode] = useState("");
   const [otpSentMsg, setOtpSentMsg] = useState("");
@@ -62,7 +61,7 @@ export default function LoginPage() {
       const res = await fetch("/api/auth/otp/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ channel: otpChannel, target: otpTarget, purpose: "LOGIN" }),
+        body: JSON.stringify({ channel: "EMAIL", target: otpTarget, purpose: "LOGIN" }),
       });
       const data = await res.json();
       if (!res.ok) setError(data.error || "Unable to send OTP.");
@@ -81,7 +80,7 @@ export default function LoginPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          channel: otpChannel,
+          channel: "EMAIL",
           target: otpTarget,
           otp: otpCode,
           mode: "SIGN_IN",
@@ -106,7 +105,7 @@ export default function LoginPage() {
         <div className="text-center">
           <h1 className="font-serif text-3xl font-bold">Welcome Back</h1>
           <p className="text-sm text-forest-700 dark:text-cream-300 mt-1">
-            Sign in with your password or Email/Mobile OTP.
+            Sign in with your password or Email OTP.
           </p>
         </div>
 
@@ -133,7 +132,7 @@ export default function LoginPage() {
               authMode === "OTP" ? "bg-forest-700 text-white" : ""
             }`}
           >
-            Email / SMS OTP
+            Email OTP
           </button>
         </div>
 
@@ -182,36 +181,13 @@ export default function LoginPage() {
           </form>
         ) : (
           <form onSubmit={handleOtpLogin} className="space-y-4 text-sm">
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <button
-                type="button"
-                onClick={() => setOtpChannel("EMAIL")}
-                className={`py-2 rounded-xl border font-semibold inline-flex items-center justify-center gap-1 ${
-                  otpChannel === "EMAIL" ? "bg-gold-500 text-forest-950 border-gold-500" : ""
-                }`}
-              >
-                <Mail className="h-3.5 w-3.5" /> Email OTP
-              </button>
-              <button
-                type="button"
-                onClick={() => setOtpChannel("SMS")}
-                className={`py-2 rounded-xl border font-semibold inline-flex items-center justify-center gap-1 ${
-                  otpChannel === "SMS" ? "bg-gold-500 text-forest-950 border-gold-500" : ""
-                }`}
-              >
-                <Smartphone className="h-3.5 w-3.5" /> Mobile OTP
-              </button>
-            </div>
-
             <div className="flex gap-2">
               <input
-                type={otpChannel === "EMAIL" ? "email" : "tel"}
+                type="email"
                 required
                 value={otpTarget}
                 onChange={(e) => setOtpTarget(e.target.value)}
-                placeholder={
-                  otpChannel === "EMAIL" ? "you@example.com" : "+919876543210"
-                }
+                placeholder="you@example.com"
                 className="flex-1 px-3 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950 text-xs"
               />
               <button
@@ -220,7 +196,7 @@ export default function LoginPage() {
                 disabled={loading || !otpTarget.trim()}
                 className="px-3.5 py-2.5 rounded-xl bg-forest-700 text-white text-xs font-bold shrink-0"
               >
-                Send OTP
+                Send Email OTP
               </button>
             </div>
 

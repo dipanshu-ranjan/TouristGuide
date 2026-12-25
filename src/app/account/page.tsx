@@ -9,7 +9,6 @@ import {
   Mail,
   Save,
   ShieldCheck,
-  Smartphone,
   Trash2,
   User,
 } from "lucide-react";
@@ -48,17 +47,14 @@ export default function AccountPage() {
   const [bookings, setBookings] = useState<BookingRow[]>([]);
   const [msg, setMsg] = useState("");
 
-  // Inline verification state
-  const [phoneInput, setPhoneInput] = useState("");
+  // Inline Email OTP verification state
   const [otpInput, setOtpInput] = useState("");
-  const [otpChannel, setOtpChannel] = useState<"EMAIL" | "SMS">("EMAIL");
   const [verifyMsg, setVerifyMsg] = useState("");
 
   useEffect(() => {
     if (user) {
       setName(user.name);
       setHomeCity(user.homeCity || "");
-      setPhoneInput(user.phone || "");
       setLang((user.preferredLanguage as "en" | "hi") || "en");
       fetch("/api/itineraries")
         .then((r) => (r.ok ? r.json() : { itineraries: [] }))
@@ -84,19 +80,16 @@ export default function AccountPage() {
     }
   };
 
-  const sendVerificationOtp = async (channel: "EMAIL" | "SMS") => {
-    if (!user) return;
-    setOtpChannel(channel);
-    setVerifyMsg("");
-    const target = channel === "EMAIL" ? user.email || "" : phoneInput;
-    if (!target.trim()) {
-      setVerifyMsg(`Please provide a ${channel === "EMAIL" ? "email address" : "mobile number"}.`);
+  const sendVerificationOtp = async () => {
+    if (!user?.email) {
+      setVerifyMsg("No email address associated with this account.");
       return;
     }
+    setVerifyMsg("");
     const res = await fetch("/api/auth/otp/send", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ channel, target, purpose: "VERIFY" }),
+      body: JSON.stringify({ channel: "EMAIL", target: user.email, purpose: "VERIFY" }),
     });
     const data = await res.json();
     setVerifyMsg(data.message || data.error || "Check response.");
@@ -104,17 +97,21 @@ export default function AccountPage() {
 
   const verifyOtpCode = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user) return;
-    const target = otpChannel === "EMAIL" ? user.email || "" : phoneInput;
+    if (!user?.email) return;
     const res = await fetch("/api/auth/otp/verify", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ channel: otpChannel, target, otp: otpInput, mode: "VERIFY_ONLY" }),
+      body: JSON.stringify({
+        channel: "EMAIL",
+        target: user.email,
+        otp: otpInput,
+        mode: "VERIFY_ONLY",
+      }),
     });
     const data = await res.json();
     if (res.ok && data.verified) {
       setOtpInput("");
-      setVerifyMsg(`${otpChannel} verified successfully!`);
+      setVerifyMsg("Email verified successfully!");
       await refreshUser();
     } else {
       setVerifyMsg(data.error || "Invalid OTP");
@@ -160,16 +157,6 @@ export default function AccountPage() {
             >
               <CheckCircle2 className="h-3 w-3" />
               {user.emailVerified ? "Email Verified" : "Email Unverified"}
-            </span>
-            <span
-              className={`px-2 py-0.5 rounded-full font-semibold inline-flex items-center gap-1 ${
-                user.phoneVerified
-                  ? "bg-emerald-100 text-emerald-800"
-                  : "bg-sand-200 text-forest-800"
-              }`}
-            >
-              <Smartphone className="h-3 w-3" />
-              {user.phoneVerified ? `Mobile Verified (${user.phone})` : "Mobile Unverified"}
             </span>
           </div>
         </div>
@@ -230,54 +217,38 @@ export default function AccountPage() {
             {msg && <p className="text-xs font-semibold text-emerald-700">{msg}</p>}
           </form>
 
-          {/* Email & Mobile OTP Verification */}
+          {/* Email OTP Verification */}
           <div className="rounded-2xl p-6 bg-white dark:bg-forest-900 border space-y-3 text-xs">
-            <h2 className="font-serif text-lg font-bold">Verify Email & Mobile Number</h2>
-            {user.email && (
-              <div className="flex gap-2">
+            <h2 className="font-serif text-lg font-bold">Email OTP Verification</h2>
+            {user.email ? (
+              <>
                 <button
                   type="button"
-                  onClick={() => sendVerificationOtp("EMAIL")}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-xl bg-forest-700 text-white font-semibold"
+                  onClick={sendVerificationOtp}
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-forest-700 text-white font-semibold"
                 >
-                  <Mail className="h-3.5 w-3.5" /> Send Email OTP
+                  <Mail className="h-3.5 w-3.5" /> Send Email OTP to {user.email}
                 </button>
-              </div>
+                <form onSubmit={verifyOtpCode} className="flex gap-2 pt-1">
+                  <input
+                    type="text"
+                    maxLength={6}
+                    value={otpInput}
+                    onChange={(e) => setOtpInput(e.target.value)}
+                    placeholder="6-digit Email OTP"
+                    className="flex-1 px-3 py-2 rounded-xl border bg-cream-50 dark:bg-forest-950 tracking-widest font-bold"
+                  />
+                  <button
+                    type="submit"
+                    className="px-4 py-2 rounded-xl bg-gold-500 text-forest-950 font-bold"
+                  >
+                    Verify
+                  </button>
+                </form>
+              </>
+            ) : (
+              <p className="opacity-75">No email linked to this account.</p>
             )}
-
-            <div className="flex gap-2 pt-1">
-              <input
-                type="tel"
-                value={phoneInput}
-                onChange={(e) => setPhoneInput(e.target.value)}
-                placeholder="+919876543210"
-                className="flex-1 px-3 py-2 rounded-xl border bg-cream-50 dark:bg-forest-950"
-              />
-              <button
-                type="button"
-                onClick={() => sendVerificationOtp("SMS")}
-                className="px-3 py-2 rounded-xl bg-sand-200 dark:bg-forest-800 font-semibold"
-              >
-                Send SMS OTP
-              </button>
-            </div>
-
-            <form onSubmit={verifyOtpCode} className="flex gap-2 pt-1">
-              <input
-                type="text"
-                maxLength={6}
-                value={otpInput}
-                onChange={(e) => setOtpInput(e.target.value)}
-                placeholder="6-digit OTP"
-                className="flex-1 px-3 py-2 rounded-xl border bg-cream-50 dark:bg-forest-950 tracking-widest font-bold"
-              />
-              <button
-                type="submit"
-                className="px-4 py-2 rounded-xl bg-gold-500 text-forest-950 font-bold"
-              >
-                Verify
-              </button>
-            </form>
             {verifyMsg && (
               <p className="font-medium text-amber-800 dark:text-amber-300">{verifyMsg}</p>
             )}

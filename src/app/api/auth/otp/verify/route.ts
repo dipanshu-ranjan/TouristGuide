@@ -10,18 +10,11 @@ import {
 import { checkRateLimit } from "@/lib/integrations/cache-rate-limit";
 
 const VerifyOtpSchema = z.object({
-  channel: z.enum(["EMAIL", "SMS"]),
+  channel: z.enum(["EMAIL", "SMS"]).default("EMAIL"),
   target: z.string().trim().min(4).max(120),
   otp: z.string().trim().length(6),
   mode: z.enum(["VERIFY_ONLY", "SIGN_IN"]).default("VERIFY_ONLY"),
 });
-
-function normalizePhone(raw: string): string {
-  const digits = raw.replace(/[\s-()]/g, "");
-  if (digits.startsWith("+")) return digits;
-  if (/^[6-9]\d{9}$/.test(digits)) return `+91${digits}`;
-  return `+${digits}`;
-}
 
 export async function POST(req: NextRequest) {
   const ip = req.headers.get("x-forwarded-for") || "local";
@@ -43,15 +36,19 @@ export async function POST(req: NextRequest) {
     }
 
     const { channel, otp, mode } = parsed.data;
-    const target =
-      channel === "EMAIL"
-        ? parsed.data.target.toLowerCase()
-        : normalizePhone(parsed.data.target);
+    if (channel !== "EMAIL") {
+      return NextResponse.json(
+        { error: "Phone/SMS OTP is disabled. Please verify using Email OTP only." },
+        { status: 400 }
+      );
+    }
+
+    const target = parsed.data.target.toLowerCase();
 
     const record = await prisma.otpVerification.findFirst({
       where: {
         target,
-        channel,
+        channel: "EMAIL",
         verifiedAt: null,
         expiresAt: { gt: new Date() },
       },
@@ -90,22 +87,19 @@ export async function POST(req: NextRequest) {
     let user = currentUser
       ? await prisma.user.findUnique({ where: { id: currentUser.id } })
       : await prisma.user.findFirst({
-          where: channel === "EMAIL" ? { email: target } : { phone: target },
+          where: { email: target },
         });
 
     if (user) {
       user = await prisma.user.update({
         where: { id: user.id },
-        data:
-          channel === "EMAIL"
-            ? { emailVerified: true }
-            : { phone: target, phoneVerified: true },
+        data: { emailVerified: true },
       });
     }
 
     if (mode === "SIGN_IN" && !user) {
       return NextResponse.json(
-        { error: "No account found for this email/phone. Please sign up first." },
+        { error: "No account found for this email. Please sign up first." },
         { status: 404 }
       );
     }
