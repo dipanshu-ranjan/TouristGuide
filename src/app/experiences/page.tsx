@@ -2,10 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import { AlertTriangle, Clock, CreditCard, ExternalLink, Sparkles } from "lucide-react";
-import { WishlistButton } from "@/components/common/WishlistButton";
-import { RazorpayCheckoutModal } from "@/components/booking/RazorpayCheckoutModal";
-import { formatInr } from "@/lib/format";
-import { ALL_INDIA_STATE_OPTIONS } from "@/lib/india-states-list";
+import { WishlistButton } from "@/frontend/components/common/WishlistButton";
+import { RazorpayCheckoutModal } from "@/frontend/components/booking/RazorpayCheckoutModal";
+import { formatInr } from "@/frontend/utils/format";
+import { ALL_INDIA_STATE_OPTIONS } from "@/frontend/utils/india-states-list";
 
 interface ExperienceItem {
   id: string;

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { getCurrentUser } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
+import { getCurrentUser } from "@/authentication/auth";
+import { prisma } from "@/database/prisma";
 
 const CorrectionReviewSchema = z.object({
   id: z.string().min(1),

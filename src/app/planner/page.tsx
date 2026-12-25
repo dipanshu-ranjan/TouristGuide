@@ -14,9 +14,9 @@ import {
   Trash2,
 } from "lucide-react";
 import { jsPDF } from "jspdf";
-import { IndiaInteractiveMap } from "@/components/maps/IndiaInteractiveMap";
-import { formatInr } from "@/lib/format";
-import { ALL_INDIA_STATE_OPTIONS } from "@/lib/india-states-list";
+import { IndiaInteractiveMap } from "@/frontend/components/maps/IndiaInteractiveMap";
+import { formatInr } from "@/frontend/utils/format";
+import { ALL_INDIA_STATE_OPTIONS } from "@/frontend/utils/india-states-list";
 
 interface PlannedItem {
   sortOrder: number;

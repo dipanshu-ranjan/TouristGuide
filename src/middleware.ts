@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { verifySessionToken } from "@/lib/session-token";
+import { verifySessionToken } from "@/authentication/session-token";
 
 const PROTECTED_PREFIXES = [
   "/explore",

@@ -1,5 +1,5 @@
-import { prisma } from "@/lib/prisma";
-import { StatesDirectoryClient } from "@/components/states/StatesDirectoryClient";
+import { prisma } from "@/database/prisma";
+import { StatesDirectoryClient } from "@/frontend/components/states/StatesDirectoryClient";
 
 export const dynamic = "force-dynamic";
 

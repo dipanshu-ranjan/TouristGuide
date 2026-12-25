@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/database/prisma";
 
 const NewsletterSchema = z.object({
   email: z.string().trim().email().toLowerCase(),

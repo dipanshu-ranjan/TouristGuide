@@ -1,7 +1,7 @@
-import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
-import { HomepageClient } from "@/components/home/HomepageClient";
-import { WelcomeGate } from "@/components/auth/WelcomeGate";
+import { prisma } from "@/database/prisma";
+import { getCurrentUser } from "@/authentication/auth";
+import { HomepageClient } from "@/frontend/components/home/HomepageClient";
+import { WelcomeGate } from "@/frontend/components/auth/WelcomeGate";
 
 export const dynamic = "force-dynamic";
 

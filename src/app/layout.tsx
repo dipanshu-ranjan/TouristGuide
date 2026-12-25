@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { AppProviders } from "@/components/providers/AppProviders";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { AppProviders } from "@/frontend/components/providers/AppProviders";
+import { Navbar } from "@/frontend/components/layout/Navbar";
+import { Footer } from "@/frontend/components/layout/Footer";
 
 export const metadata: Metadata = {
   title: {

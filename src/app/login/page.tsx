@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { KeyRound, Lock, Mail } from "lucide-react";
-import { useApp } from "@/components/providers/AppProviders";
+import { useApp } from "@/frontend/components/providers/AppProviders";
 
 export default function LoginPage() {
   const router = useRouter();

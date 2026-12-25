@@ -12,8 +12,8 @@ import {
   Trash2,
   User,
 } from "lucide-react";
-import { useApp } from "@/components/providers/AppProviders";
-import { formatDateShort, formatInr } from "@/lib/format";
+import { useApp } from "@/frontend/components/providers/AppProviders";
+import { formatDateShort, formatInr } from "@/frontend/utils/format";
 
 interface SavedItineraryRow {
   id: string;

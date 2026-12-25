@@ -12,8 +12,8 @@ import {
   Train,
   TrainFront,
 } from "lucide-react";
-import { IndiaInteractiveMap } from "@/components/maps/IndiaInteractiveMap";
-import { ALL_INDIA_STATE_OPTIONS } from "@/lib/india-states-list";
+import { IndiaInteractiveMap } from "@/frontend/components/maps/IndiaInteractiveMap";
+import { ALL_INDIA_STATE_OPTIONS } from "@/frontend/utils/india-states-list";
 
 interface TransportPayload {
   providers: {

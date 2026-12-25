@@ -10,8 +10,8 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
-import { useApp } from "@/components/providers/AppProviders";
-import { formatDateShort } from "@/lib/format";
+import { useApp } from "@/frontend/components/providers/AppProviders";
+import { formatDateShort } from "@/frontend/utils/format";
 
 interface AdminOverview {
   counts: {

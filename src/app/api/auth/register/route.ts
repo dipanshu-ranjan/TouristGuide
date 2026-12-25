@@ -1,10 +1,10 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { prisma } from "@/lib/prisma";
-import { hashPassword, setSessionCookie, signSessionToken } from "@/lib/auth";
-import { checkRateLimit } from "@/lib/integrations/cache-rate-limit";
-import { sendEmailOtp } from "@/lib/integrations/notifications";
+import { prisma } from "@/database/prisma";
+import { hashPassword, setSessionCookie, signSessionToken } from "@/authentication/auth";
+import { checkRateLimit } from "@/integrations/cache-rate-limit";
+import { sendEmailOtp } from "@/integrations/notifications";
 
 const RegisterSchema = z.object({
   name: z.string().trim().min(2).max(80),

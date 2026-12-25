@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Clock, Search, Sparkles, X } from "lucide-react";
-import { ALL_INDIA_STATE_OPTIONS } from "@/lib/india-states-list";
+import { ALL_INDIA_STATE_OPTIONS } from "@/frontend/utils/india-states-list";
 
 interface SearchResultsPayload {
   query: string;

@@ -1,10 +1,10 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { prisma } from "@/lib/prisma";
-import { hashPassword } from "@/lib/auth";
-import { checkRateLimit } from "@/lib/integrations/cache-rate-limit";
-import { sendEmailOtp } from "@/lib/integrations/notifications";
+import { prisma } from "@/database/prisma";
+import { hashPassword } from "@/authentication/auth";
+import { checkRateLimit } from "@/integrations/cache-rate-limit";
+import { sendEmailOtp } from "@/integrations/notifications";
 
 const SendOtpSchema = z.object({
   channel: z.enum(["EMAIL", "SMS"]).default("EMAIL"),

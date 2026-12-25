@@ -1,5 +1,5 @@
-import { prisma } from "@/lib/prisma";
-import { getProviderConfigurationStatus } from "@/lib/integrations/providers";
+import { prisma } from "@/database/prisma";
+import { getProviderConfigurationStatus } from "@/integrations/providers";
 import { Database, ExternalLink, Globe, Layers, ShieldCheck } from "lucide-react";
 
 export const dynamic = "force-dynamic";

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
-import { getDestinationWeather } from "@/lib/integrations/providers";
+import { prisma } from "@/database/prisma";
+import { getDestinationWeather } from "@/integrations/providers";
 
 export async function GET(
   _req: NextRequest,

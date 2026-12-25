@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { CITY_TO_IATA, searchAmadeusHotels } from "@/lib/integrations/amadeus";
+import { CITY_TO_IATA, searchAmadeusHotels } from "@/integrations/amadeus";
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);

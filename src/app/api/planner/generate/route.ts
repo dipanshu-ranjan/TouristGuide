@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { prisma } from "@/lib/prisma";
-import { haversineDistanceKm } from "@/lib/geo";
+import { prisma } from "@/database/prisma";
+import { haversineDistanceKm } from "@/backend/services/geo";
 
 const PlannerInputSchema = z.object({
   startingCity: z.string().trim().min(2).max(80),

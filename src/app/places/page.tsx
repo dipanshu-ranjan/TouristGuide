@@ -2,8 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import { Award, Filter, Search } from "lucide-react";
-import { AttractionCard, AttractionCardData } from "@/components/common/AttractionCard";
-import { ALL_INDIA_STATE_OPTIONS } from "@/lib/india-states-list";
+import { AttractionCard, AttractionCardData } from "@/frontend/components/common/AttractionCard";
+import { ALL_INDIA_STATE_OPTIONS } from "@/frontend/utils/india-states-list";
 
 const STATES = [
   { slug: "", label: "All 36 States & UTs" },

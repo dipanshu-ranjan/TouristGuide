@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
-import { getNotificationConfigStatus } from "@/lib/integrations/notifications";
+import { getCurrentUser } from "@/authentication/auth";
+import { prisma } from "@/database/prisma";
+import { getNotificationConfigStatus } from "@/integrations/notifications";
 
 export async function GET() {
   const user = await getCurrentUser();

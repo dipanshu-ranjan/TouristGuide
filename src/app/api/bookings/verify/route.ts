@@ -1,9 +1,9 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { getCurrentUser } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
-import { sendBookingConfirmationEmail } from "@/lib/integrations/notifications";
+import { getCurrentUser } from "@/authentication/auth";
+import { prisma } from "@/database/prisma";
+import { sendBookingConfirmationEmail } from "@/integrations/notifications";
 
 const VerifyPaymentSchema = z.object({
   bookingId: z.string().min(1),

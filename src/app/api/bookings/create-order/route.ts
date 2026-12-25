@@ -1,8 +1,8 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { getCurrentUser } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
+import { getCurrentUser } from "@/authentication/auth";
+import { prisma } from "@/database/prisma";
 
 const CreateOrderSchema = z.object({
   bookingType: z.enum(["HOTEL", "EXPERIENCE"]),

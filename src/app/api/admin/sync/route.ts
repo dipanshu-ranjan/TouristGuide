@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
-import { fetchWithRetry } from "@/lib/integrations/cache-rate-limit";
+import { getCurrentUser } from "@/authentication/auth";
+import { prisma } from "@/database/prisma";
+import { fetchWithRetry } from "@/integrations/cache-rate-limit";
 
 export async function POST(req: NextRequest) {
   const user = await getCurrentUser();

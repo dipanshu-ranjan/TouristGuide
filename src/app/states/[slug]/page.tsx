@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { prisma } from "@/lib/prisma";
-import { getDestinationWeather } from "@/lib/integrations/providers";
-import { StateDetailClient } from "@/components/states/StateDetailClient";
+import { prisma } from "@/database/prisma";
+import { getDestinationWeather } from "@/integrations/providers";
+import { StateDetailClient } from "@/frontend/components/states/StateDetailClient";
 
 export const dynamic = "force-dynamic";
 

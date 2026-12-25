@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { prisma } from "@/lib/prisma";
-import { PlaceDetailClient } from "@/components/places/PlaceDetailClient";
+import { prisma } from "@/database/prisma";
+import { PlaceDetailClient } from "@/frontend/components/places/PlaceDetailClient";
 
 export const dynamic = "force-dynamic";
 

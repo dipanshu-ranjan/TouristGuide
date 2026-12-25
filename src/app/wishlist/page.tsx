@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Heart, Trash2 } from "lucide-react";
-import { useApp } from "@/components/providers/AppProviders";
+import { useApp } from "@/frontend/components/providers/AppProviders";
 
 interface WishlistRow {
   id: string;

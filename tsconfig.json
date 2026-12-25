@@ -19,7 +19,13 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@/frontend/*": ["./src/frontend/*"],
+      "@/backend/*": ["./src/backend/*"],
+      "@/api/*": ["./src/api/*"],
+      "@/authentication/*": ["./src/authentication/*"],
+      "@/database/*": ["./src/database/*"],
+      "@/integrations/*": ["./src/integrations/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { getCurrentUser } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
+import { getCurrentUser } from "@/authentication/auth";
+import { prisma } from "@/database/prisma";
 
 const CorrectionSchema = z.object({
   entityType: z.enum(["ATTRACTION", "HOTEL", "STATE", "TRANSPORT"]),

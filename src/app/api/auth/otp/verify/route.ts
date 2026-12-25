@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/database/prisma";
 import {
   getCurrentUser,
   setSessionCookie,
   signSessionToken,
   verifyPassword,
-} from "@/lib/auth";
-import { checkRateLimit } from "@/lib/integrations/cache-rate-limit";
+} from "@/authentication/auth";
+import { checkRateLimit } from "@/integrations/cache-rate-limit";
 
 const VerifyOtpSchema = z.object({
   channel: z.enum(["EMAIL", "SMS"]).default("EMAIL"),

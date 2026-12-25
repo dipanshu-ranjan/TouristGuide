@@ -3,7 +3,7 @@ node_modules
 out
 .env
 .env.local
-prisma/dev.db
-prisma/dev.db-journal
+database/prisma/dev.db
+database/prisma/dev.db-journal
 *.log
 .DS_Store

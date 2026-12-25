@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { prisma } from "@/lib/prisma";
-import { setSessionCookie, signSessionToken, verifyPassword } from "@/lib/auth";
-import { checkRateLimit } from "@/lib/integrations/cache-rate-limit";
+import { prisma } from "@/database/prisma";
+import { setSessionCookie, signSessionToken, verifyPassword } from "@/authentication/auth";
+import { checkRateLimit } from "@/integrations/cache-rate-limit";
 
 const LoginSchema = z.object({
   identifier: z.string().trim().min(3).max(120).optional(),

@@ -1,5 +1,5 @@
-import { prisma } from "@/lib/prisma";
-import { ExploreClient } from "@/components/explore/ExploreClient";
+import { prisma } from "@/database/prisma";
+import { ExploreClient } from "@/frontend/components/explore/ExploreClient";
 
 export const dynamic = "force-dynamic";
 

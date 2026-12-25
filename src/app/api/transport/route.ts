@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { prisma } from "@/lib/prisma";
-import { calculateOsmRoute } from "@/lib/integrations/providers";
+import { prisma } from "@/database/prisma";
+import { calculateOsmRoute } from "@/integrations/providers";
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
