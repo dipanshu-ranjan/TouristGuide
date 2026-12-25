@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { getCurrentUser } from "@/authentication/auth";
+import { requireAdmin } from "@/authentication/auth";
 import { prisma } from "@/database/prisma";
 
 const CorrectionReviewSchema = z.object({
@@ -10,10 +10,8 @@ const CorrectionReviewSchema = z.object({
 });
 
 export async function PATCH(req: NextRequest) {
-  const user = await getCurrentUser();
-  if (!user || user.role !== "ADMIN") {
-    return NextResponse.json({ error: "Admin access required" }, { status: 403 });
-  }
+  const { user, error } = await requireAdmin(req);
+  if (error || !user) return error;
 
   const parsed = CorrectionReviewSchema.safeParse(await req.json());
   if (!parsed.success) {

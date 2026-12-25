@@ -1,13 +1,14 @@
-import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/authentication/auth";
+import { NextRequest, NextResponse } from "next/server";
+import { requireAdmin } from "@/authentication/auth";
 import { prisma } from "@/database/prisma";
 import { getProviderConfigurationStatus } from "@/integrations/providers";
 
-export async function GET() {
-  const user = await getCurrentUser();
-  if (!user || user.role !== "ADMIN") {
-    return NextResponse.json({ error: "Admin access required" }, { status: 403 });
-  }
+export async function GET(req: NextRequest) {
+  const { user, error } = await requireAdmin(req);
+  if (error || !user) return error;
+
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
 
   const [
     states,
@@ -18,6 +19,12 @@ export async function GET() {
     syncLogs,
     corrections,
     counts,
+    todaysRegistrations,
+    activeUsers,
+    totalSuccessfulLogins,
+    todaysSuccessfulLogins,
+    failedLoginAttempts,
+    uniqueUsersGroups,
   ] = await Promise.all([
     prisma.state.findMany({
       orderBy: { displayOrder: "asc" },
@@ -59,6 +66,18 @@ export async function GET() {
       prisma.travelItinerary.count(),
       prisma.newsletterSubscriber.count(),
     ]),
+    prisma.user.count({ where: { createdAt: { gte: startOfToday } } }),
+    prisma.user.count({ where: { accountStatus: "ACTIVE", emailVerified: true } }),
+    prisma.loginHistory.count({ where: { status: "SUCCESS" } }),
+    prisma.loginHistory.count({
+      where: { status: "SUCCESS", createdAt: { gte: startOfToday } },
+    }),
+    prisma.loginHistory.count({ where: { status: "FAILED" } }),
+    prisma.loginHistory.findMany({
+      where: { status: "SUCCESS", userId: { not: null } },
+      distinct: ["userId"],
+      select: { userId: true },
+    }),
   ]);
 
   return NextResponse.json({
@@ -68,6 +87,12 @@ export async function GET() {
       hotels: counts[2],
       itineraries: counts[3],
       subscribers: counts[4],
+      todaysRegistrations,
+      activeUsers,
+      totalSuccessfulLogins,
+      todaysSuccessfulLogins,
+      failedLoginAttempts,
+      uniqueUsersLoggedIn: uniqueUsersGroups.length,
     },
     states,
     attractions,

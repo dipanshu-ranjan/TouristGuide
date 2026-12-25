@@ -1,17 +1,25 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
+  Activity,
+  AlertTriangle,
+  Calendar,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Database,
   Plus,
   RefreshCw,
+  Search,
   ShieldCheck,
+  UserCheck,
+  Users,
   X,
 } from "lucide-react";
 import { useApp } from "@/frontend/components/providers/AppProviders";
-import { formatDateShort } from "@/frontend/utils/format";
+import { formatDateShort, formatDateTime } from "@/frontend/utils/format";
 
 interface AdminOverview {
   counts: {
@@ -20,6 +28,12 @@ interface AdminOverview {
     hotels: number;
     itineraries: number;
     subscribers: number;
+    todaysRegistrations?: number;
+    activeUsers?: number;
+    totalSuccessfulLogins?: number;
+    todaysSuccessfulLogins?: number;
+    failedLoginAttempts?: number;
+    uniqueUsersLoggedIn?: number;
   };
   states: {
     id: string;
@@ -79,12 +93,98 @@ interface AdminOverview {
   providerStatus: { code: string; name: string; configured: boolean }[];
 }
 
+interface AdminUserRow {
+  id: string;
+  name: string;
+  email: string | null;
+  role: string;
+  emailVerified: boolean;
+  accountStatus: string;
+  homeCity: string | null;
+  loginCount: number;
+  lastLoginAt: string | null;
+  createdAt: string;
+}
+
+interface UsersResponse {
+  summary: {
+    totalRegisteredUsers: number;
+    activeUsersCount: number;
+    verifiedUsersCount: number;
+    suspendedUsersCount: number;
+    todaysRegistrationsCount: number;
+  };
+  pagination: {
+    page: number;
+    limit: number;
+    filteredCount: number;
+    totalPages: number;
+  };
+  users: AdminUserRow[];
+}
+
+interface LoginAnalyticsResponse {
+  summary: {
+    totalSuccessfulLogins: number;
+    uniqueUsersLoggedIn: number;
+    todaysSuccessfulLogins: number;
+    failedLoginAttempts: number;
+    todaysFailedLogins: number;
+  };
+  dailyStats: {
+    date: string;
+    label: string;
+    successCount: number;
+    failedCount: number;
+    uniqueUsers: number;
+  }[];
+  weeklyStats: {
+    weekLabel: string;
+    startDate: string;
+    endDate: string;
+    successCount: number;
+    failedCount: number;
+    uniqueUsers: number;
+  }[];
+  pagination: {
+    page: number;
+    limit: number;
+    totalEvents: number;
+    totalPages: number;
+  };
+  recentEvents: {
+    id: string;
+    userId: string | null;
+    attemptedEmail: string | null;
+    method: string;
+    status: string;
+    failureReason: string | null;
+    ipAddress: string | null;
+    createdAt: string;
+    user: { name: string; email: string | null; role: string } | null;
+  }[];
+}
+
 export default function AdminDashboardPage() {
   const { user } = useApp();
   const [data, setData] = useState<AdminOverview | null>(null);
-  const [tab, setTab] = useState<"attractions" | "hotels" | "sources" | "corrections">("attractions");
+  const [tab, setTab] = useState<
+    "users" | "logins" | "attractions" | "hotels" | "sources" | "corrections"
+  >("users");
   const [msg, setMsg] = useState("");
   const [syncingId, setSyncingId] = useState<string | null>(null);
+
+  // User management state
+  const [userSearchInput, setUserSearchInput] = useState("");
+  const [userSearchQuery, setUserSearchQuery] = useState("");
+  const [userStatusFilter, setUserStatusFilter] = useState("ALL");
+  const [userPage, setUserPage] = useState(1);
+  const [usersData, setUsersData] = useState<UsersResponse | null>(null);
+
+  // Login analytics & history state
+  const [loginFilter, setLoginFilter] = useState<"ALL" | "SUCCESS" | "FAILED">("ALL");
+  const [loginPage, setLoginPage] = useState(1);
+  const [loginData, setLoginData] = useState<LoginAnalyticsResponse | null>(null);
 
   // New Attraction form
   const [newName, setNewName] = useState("");
@@ -98,19 +198,75 @@ export default function AdminDashboardPage() {
   const [newFeeFor, setNewFeeFor] = useState("INR 300");
   const [newUrl, setNewUrl] = useState("https://asi.nic.in/");
 
-  const load = async () => {
+  const load = useCallback(async () => {
     const res = await fetch("/api/admin/overview", { cache: "no-store" });
     if (res.ok) {
       const json = await res.json();
       setData(json);
       if (json.states?.[0]?.id && !newStateId) setNewStateId(json.states[0].id);
     }
-  };
+  }, [newStateId]);
+
+  const loadUsers = useCallback(async () => {
+    const params = new URLSearchParams({
+      page: String(userPage),
+      limit: "10",
+      status: userStatusFilter,
+    });
+    if (userSearchQuery.trim()) params.set("q", userSearchQuery.trim());
+    const res = await fetch(`/api/admin/users?${params.toString()}`, { cache: "no-store" });
+    if (res.ok) {
+      setUsersData(await res.json());
+    }
+  }, [userPage, userStatusFilter, userSearchQuery]);
+
+  const loadLogins = useCallback(async () => {
+    const params = new URLSearchParams({
+      page: String(loginPage),
+      limit: "12",
+      status: loginFilter,
+    });
+    const res = await fetch(`/api/admin/login-analytics?${params.toString()}`, {
+      cache: "no-store",
+    });
+    if (res.ok) {
+      setLoginData(await res.json());
+    }
+  }, [loginPage, loginFilter]);
 
   useEffect(() => {
-    if (user?.role === "ADMIN") load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
+    if (user?.role === "ADMIN") {
+      load();
+    }
+  }, [user, load]);
+
+  useEffect(() => {
+    if (user?.role === "ADMIN") {
+      loadUsers();
+    }
+  }, [user, loadUsers]);
+
+  useEffect(() => {
+    if (user?.role === "ADMIN") {
+      loadLogins();
+    }
+  }, [user, loadLogins]);
+
+  const toggleUserStatus = async (targetUserId: string, nextStatus: "ACTIVE" | "SUSPENDED") => {
+    const res = await fetch("/api/admin/users", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userId: targetUserId, accountStatus: nextStatus }),
+    });
+    const json = await res.json();
+    if (res.ok) {
+      setMsg(`User status updated to ${nextStatus}.`);
+      loadUsers();
+      load();
+    } else {
+      setMsg(json.error || "Unable to update user status.");
+    }
+  };
 
   const toggleFeatured = async (
     entityType: "ATTRACTION" | "HOTEL",
@@ -242,28 +398,53 @@ export default function AdminDashboardPage() {
 
       {data && (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
             {[
+              {
+                label: "Registered Users",
+                val: data.counts.users,
+                sub: `+${data.counts.todaysRegistrations ?? 0} today`,
+              },
+              {
+                label: "Successful Logins",
+                val: data.counts.totalSuccessfulLogins ?? 0,
+                sub: `${data.counts.todaysSuccessfulLogins ?? 0} today`,
+              },
+              {
+                label: "Unique Logins",
+                val: data.counts.uniqueUsersLoggedIn ?? 0,
+                sub: `${data.counts.activeUsers ?? 0} active verified`,
+              },
+              {
+                label: "Failed Logins",
+                val: data.counts.failedLoginAttempts ?? 0,
+                sub: "Tracked securely",
+              },
               { label: "Attractions", val: data.counts.attractions },
               { label: "Hotels", val: data.counts.hotels },
-              { label: "Users", val: data.counts.users },
               { label: "Itineraries", val: data.counts.itineraries },
               { label: "Subscribers", val: data.counts.subscribers },
             ].map((k) => (
               <div
                 key={k.label}
-                className="p-4 rounded-2xl bg-white dark:bg-forest-900 border text-center"
+                className="p-3.5 rounded-2xl bg-white dark:bg-forest-900 border text-center"
               >
                 <p className="font-serif text-2xl font-bold text-forest-800 dark:text-gold-300">
                   {k.val}
                 </p>
-                <p className="text-xs opacity-75">{k.label}</p>
+                <p className="text-xs font-semibold opacity-85">{k.label}</p>
+                {k.sub && <p className="text-[10px] opacity-65 mt-0.5">{k.sub}</p>}
               </div>
             ))}
           </div>
 
           <div className="flex flex-wrap gap-2 border-b pb-3">
             {[
+              { id: "users", label: `Users & Accounts (${data.counts.users})` },
+              {
+                id: "logins",
+                label: `Login Analytics (${data.counts.totalSuccessfulLogins ?? 0})`,
+              },
               { id: "attractions", label: `Attractions (${data.attractions.length})` },
               { id: "hotels", label: `Hotels (${data.hotels.length})` },
               { id: "corrections", label: `Corrections (${data.corrections.length})` },
@@ -283,6 +464,438 @@ export default function AdminDashboardPage() {
               </button>
             ))}
           </div>
+
+          {tab === "users" && (
+            <div className="space-y-5">
+              {usersData && (
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+                  <div className="p-3.5 rounded-xl bg-white dark:bg-forest-900 border">
+                    <p className="opacity-70">Total Registered</p>
+                    <p className="font-serif text-xl font-bold mt-0.5">
+                      {usersData.summary.totalRegisteredUsers}
+                    </p>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-white dark:bg-forest-900 border">
+                    <p className="opacity-70">Today&apos;s Registrations</p>
+                    <p className="font-serif text-xl font-bold text-emerald-700 dark:text-emerald-300 mt-0.5">
+                      {usersData.summary.todaysRegistrationsCount}
+                    </p>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-white dark:bg-forest-900 border">
+                    <p className="opacity-70">Active Accounts</p>
+                    <p className="font-serif text-xl font-bold mt-0.5">
+                      {usersData.summary.activeUsersCount}
+                    </p>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-white dark:bg-forest-900 border">
+                    <p className="opacity-70">Email Verified</p>
+                    <p className="font-serif text-xl font-bold mt-0.5">
+                      {usersData.summary.verifiedUsersCount}
+                    </p>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-white dark:bg-forest-900 border">
+                    <p className="opacity-70">Suspended</p>
+                    <p className="font-serif text-xl font-bold text-rose-600 mt-0.5">
+                      {usersData.summary.suspendedUsersCount}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setUserPage(1);
+                  setUserSearchQuery(userSearchInput);
+                }}
+                className="flex flex-wrap items-center gap-3 p-4 rounded-2xl bg-white dark:bg-forest-900 border text-xs"
+              >
+                <div className="relative flex-1 min-w-[220px]">
+                  <Search className="h-4 w-4 text-forest-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={userSearchInput}
+                    onChange={(e) => setUserSearchInput(e.target.value)}
+                    placeholder="Search registered users by name or email..."
+                    className="w-full pl-9 pr-3 py-2 rounded-xl border bg-cream-50 dark:bg-forest-950"
+                  />
+                </div>
+                <select
+                  value={userStatusFilter}
+                  onChange={(e) => {
+                    setUserPage(1);
+                    setUserStatusFilter(e.target.value);
+                  }}
+                  className="px-3 py-2 rounded-xl border bg-cream-50 dark:bg-forest-950 font-semibold"
+                >
+                  <option value="ALL">All Statuses</option>
+                  <option value="ACTIVE">Active Accounts</option>
+                  <option value="VERIFIED">Email Verified</option>
+                  <option value="UNVERIFIED">Email Unverified</option>
+                  <option value="SUSPENDED">Suspended</option>
+                </select>
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-xl bg-forest-700 text-white font-bold"
+                >
+                  Search
+                </button>
+                {(userSearchQuery || userStatusFilter !== "ALL") && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUserSearchInput("");
+                      setUserSearchQuery("");
+                      setUserStatusFilter("ALL");
+                      setUserPage(1);
+                    }}
+                    className="px-3 py-2 rounded-xl border font-semibold"
+                  >
+                    Reset
+                  </button>
+                )}
+              </form>
+
+              <div className="overflow-x-auto rounded-2xl border bg-white dark:bg-forest-900">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-sand-100 dark:bg-forest-800 font-bold">
+                    <tr>
+                      <th className="p-3">User Name</th>
+                      <th className="p-3">Email</th>
+                      <th className="p-3">Role & Status</th>
+                      <th className="p-3">Registered Date</th>
+                      <th className="p-3">Last Login</th>
+                      <th className="p-3">Logins</th>
+                      <th className="p-3">Account Control</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y">
+                    {!usersData || usersData.users.length === 0 ? (
+                      <tr>
+                        <td colSpan={7} className="p-6 text-center opacity-75">
+                          No users matched your search or filter.
+                        </td>
+                      </tr>
+                    ) : (
+                      usersData.users.map((u) => (
+                        <tr key={u.id}>
+                          <td className="p-3 font-semibold">
+                            <div>{u.name}</div>
+                            {u.homeCity && (
+                              <span className="text-[11px] font-normal opacity-70">
+                                {u.homeCity}
+                              </span>
+                            )}
+                          </td>
+                          <td className="p-3">{u.email || "—"}</td>
+                          <td className="p-3">
+                            <div className="flex flex-wrap gap-1.5">
+                              <span
+                                className={`px-2 py-0.5 rounded-full font-bold text-[10px] ${
+                                  u.role === "ADMIN"
+                                    ? "bg-gold-500 text-forest-950"
+                                    : "bg-sand-200 dark:bg-forest-800"
+                                }`}
+                              >
+                                {u.role}
+                              </span>
+                              <span
+                                className={`px-2 py-0.5 rounded-full font-semibold text-[10px] ${
+                                  u.accountStatus === "ACTIVE"
+                                    ? "bg-emerald-100 text-emerald-800"
+                                    : "bg-rose-100 text-rose-800"
+                                }`}
+                              >
+                                {u.accountStatus}
+                              </span>
+                              <span
+                                className={`px-2 py-0.5 rounded-full font-semibold text-[10px] ${
+                                  u.emailVerified
+                                    ? "bg-forest-100 text-forest-800"
+                                    : "bg-amber-100 text-amber-800"
+                                }`}
+                              >
+                                {u.emailVerified ? "OTP Verified" : "Unverified"}
+                              </span>
+                            </div>
+                          </td>
+                          <td className="p-3">{formatDateShort(u.createdAt)}</td>
+                          <td className="p-3">{formatDateTime(u.lastLoginAt)}</td>
+                          <td className="p-3 font-bold">{u.loginCount}</td>
+                          <td className="p-3">
+                            {u.id === user.id ? (
+                              <span className="text-[11px] opacity-60 italic">Current Admin</span>
+                            ) : u.accountStatus === "ACTIVE" ? (
+                              <button
+                                type="button"
+                                onClick={() => toggleUserStatus(u.id, "SUSPENDED")}
+                                className="px-2.5 py-1 rounded bg-rose-100 hover:bg-rose-200 text-rose-800 font-semibold"
+                              >
+                                Suspend
+                              </button>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => toggleUserStatus(u.id, "ACTIVE")}
+                                className="px-2.5 py-1 rounded bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold"
+                              >
+                                Activate
+                              </button>
+                            )}
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+
+              {usersData && usersData.pagination.totalPages > 1 && (
+                <div className="flex items-center justify-between text-xs">
+                  <span className="opacity-75">
+                    Showing page {usersData.pagination.page} of {usersData.pagination.totalPages} (
+                    {usersData.pagination.filteredCount} matching users)
+                  </span>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      disabled={userPage <= 1}
+                      onClick={() => setUserPage((p) => Math.max(1, p - 1))}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border disabled:opacity-40"
+                    >
+                      <ChevronLeft className="h-3.5 w-3.5" /> Prev
+                    </button>
+                    <button
+                      type="button"
+                      disabled={userPage >= usersData.pagination.totalPages}
+                      onClick={() => setUserPage((p) => p + 1)}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border disabled:opacity-40"
+                    >
+                      Next <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {tab === "logins" && loginData && (
+            <div className="space-y-6">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+                <div className="p-4 rounded-xl bg-white dark:bg-forest-900 border">
+                  <p className="opacity-75 flex items-center gap-1">
+                    <Activity className="h-3.5 w-3.5 text-emerald-600" /> Successful Logins
+                  </p>
+                  <p className="font-serif text-2xl font-bold mt-1">
+                    {loginData.summary.totalSuccessfulLogins}
+                  </p>
+                </div>
+                <div className="p-4 rounded-xl bg-white dark:bg-forest-900 border">
+                  <p className="opacity-75 flex items-center gap-1">
+                    <Users className="h-3.5 w-3.5 text-forest-600" /> Unique Users Logged In
+                  </p>
+                  <p className="font-serif text-2xl font-bold mt-1">
+                    {loginData.summary.uniqueUsersLoggedIn}
+                  </p>
+                </div>
+                <div className="p-4 rounded-xl bg-white dark:bg-forest-900 border">
+                  <p className="opacity-75 flex items-center gap-1">
+                    <UserCheck className="h-3.5 w-3.5 text-gold-600" /> Today&apos;s Logins
+                  </p>
+                  <p className="font-serif text-2xl font-bold mt-1">
+                    {loginData.summary.todaysSuccessfulLogins}
+                  </p>
+                </div>
+                <div className="p-4 rounded-xl bg-white dark:bg-forest-900 border">
+                  <p className="opacity-75 flex items-center gap-1">
+                    <AlertTriangle className="h-3.5 w-3.5 text-rose-600" /> Failed Attempts
+                  </p>
+                  <p className="font-serif text-2xl font-bold text-rose-600 mt-1">
+                    {loginData.summary.failedLoginAttempts}
+                  </p>
+                </div>
+                <div className="p-4 rounded-xl bg-white dark:bg-forest-900 border">
+                  <p className="opacity-75 flex items-center gap-1">
+                    <Calendar className="h-3.5 w-3.5 text-amber-600" /> Today&apos;s Failed
+                  </p>
+                  <p className="font-serif text-2xl font-bold mt-1">
+                    {loginData.summary.todaysFailedLogins}
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs">
+                <div className="p-5 rounded-2xl bg-white dark:bg-forest-900 border space-y-3">
+                  <h2 className="font-serif text-lg font-bold">Daily Login Activity (Last 7 Days)</h2>
+                  <div className="space-y-2.5">
+                    {loginData.dailyStats.map((d) => {
+                      const maxVal = Math.max(
+                        1,
+                        ...loginData.dailyStats.map((x) => x.successCount + x.failedCount)
+                      );
+                      const successPct = Math.round((d.successCount / maxVal) * 100);
+                      const failedPct = Math.round((d.failedCount / maxVal) * 100);
+                      return (
+                        <div key={d.date} className="space-y-1">
+                          <div className="flex justify-between">
+                            <span className="font-semibold">{d.label}</span>
+                            <span className="opacity-80">
+                              {d.successCount} success ({d.uniqueUsers} unique) • {d.failedCount}{" "}
+                              failed
+                            </span>
+                          </div>
+                          <div className="h-2 rounded-full bg-sand-100 dark:bg-forest-950 overflow-hidden flex">
+                            <div
+                              className="bg-emerald-600 h-full"
+                              style={{ width: `${successPct}%` }}
+                            />
+                            <div
+                              className="bg-rose-500 h-full"
+                              style={{ width: `${failedPct}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="p-5 rounded-2xl bg-white dark:bg-forest-900 border space-y-3">
+                  <h2 className="font-serif text-lg font-bold">Weekly Login Summary (Last 4 Weeks)</h2>
+                  <div className="space-y-2.5">
+                    {loginData.weeklyStats.map((w) => (
+                      <div
+                        key={w.startDate}
+                        className="p-3 rounded-xl bg-sand-100 dark:bg-forest-800 flex items-center justify-between gap-2"
+                      >
+                        <div>
+                          <p className="font-bold">{w.weekLabel}</p>
+                          <p className="text-[11px] opacity-70">
+                            {w.startDate} to {w.endDate}
+                          </p>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-bold text-emerald-700 dark:text-emerald-300">
+                            {w.successCount} Logins ({w.uniqueUsers} users)
+                          </p>
+                          <p className="text-[11px] text-rose-600 dark:text-rose-300">
+                            {w.failedCount} Failed attempts
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-3 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="font-serif text-lg font-bold">
+                    Audit Login History (No Secrets Stored)
+                  </h2>
+                  <div className="flex gap-2">
+                    {(["ALL", "SUCCESS", "FAILED"] as const).map((f) => (
+                      <button
+                        key={f}
+                        type="button"
+                        onClick={() => {
+                          setLoginPage(1);
+                          setLoginFilter(f);
+                        }}
+                        className={`px-3 py-1.5 rounded-lg font-semibold ${
+                          loginFilter === f
+                            ? "bg-forest-700 text-white"
+                            : "bg-sand-100 dark:bg-forest-900 border"
+                        }`}
+                      >
+                        {f}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="overflow-x-auto rounded-2xl border bg-white dark:bg-forest-900">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-sand-100 dark:bg-forest-800 font-bold">
+                      <tr>
+                        <th className="p-3">Timestamp</th>
+                        <th className="p-3">User / Attempted Email</th>
+                        <th className="p-3">Method</th>
+                        <th className="p-3">Status</th>
+                        <th className="p-3">Reason</th>
+                        <th className="p-3">Client IP</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y">
+                      {loginData.recentEvents.length === 0 ? (
+                        <tr>
+                          <td colSpan={6} className="p-6 text-center opacity-75">
+                            No login events recorded yet. Successful and failed logins will appear
+                            here automatically.
+                          </td>
+                        </tr>
+                      ) : (
+                        loginData.recentEvents.map((ev) => (
+                          <tr key={ev.id}>
+                            <td className="p-3">{formatDateTime(ev.createdAt)}</td>
+                            <td className="p-3">
+                              <div className="font-semibold">
+                                {ev.user?.name || "Unmatched / Guest Attempt"}
+                              </div>
+                              <div className="text-[11px] opacity-75">
+                                {ev.attemptedEmail || ev.user?.email || "—"}
+                              </div>
+                            </td>
+                            <td className="p-3 font-mono">{ev.method}</td>
+                            <td className="p-3">
+                              <span
+                                className={`px-2 py-0.5 rounded-full font-bold text-[10px] ${
+                                  ev.status === "SUCCESS"
+                                    ? "bg-emerald-100 text-emerald-800"
+                                    : "bg-rose-100 text-rose-800"
+                                }`}
+                              >
+                                {ev.status}
+                              </span>
+                            </td>
+                            <td className="p-3 opacity-80">{ev.failureReason || "—"}</td>
+                            <td className="p-3 font-mono">{ev.ipAddress || "local"}</td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+
+                {loginData.pagination.totalPages > 1 && (
+                  <div className="flex items-center justify-between">
+                    <span className="opacity-75">
+                      Page {loginData.pagination.page} of {loginData.pagination.totalPages} (
+                      {loginData.pagination.totalEvents} events)
+                    </span>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        disabled={loginPage <= 1}
+                        onClick={() => setLoginPage((p) => Math.max(1, p - 1))}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border disabled:opacity-40"
+                      >
+                        <ChevronLeft className="h-3.5 w-3.5" /> Prev
+                      </button>
+                      <button
+                        type="button"
+                        disabled={loginPage >= loginData.pagination.totalPages}
+                        onClick={() => setLoginPage((p) => p + 1)}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border disabled:opacity-40"
+                      >
+                        Next <ChevronRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
 
           {tab === "attractions" && (
             <div className="space-y-6">

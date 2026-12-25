@@ -1,15 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getCurrentUser } from "@/authentication/auth";
+import { z } from "zod";
+import { requireAdmin } from "@/authentication/auth";
 import { prisma } from "@/database/prisma";
 import { fetchWithRetry } from "@/integrations/cache-rate-limit";
 
-export async function POST(req: NextRequest) {
-  const user = await getCurrentUser();
-  if (!user || user.role !== "ADMIN") {
-    return NextResponse.json({ error: "Admin access required" }, { status: 403 });
-  }
+const SyncSchema = z.object({
+  dataSourceId: z.string().min(1).max(120),
+});
 
-  const { dataSourceId } = await req.json();
+export async function POST(req: NextRequest) {
+  const { user, error } = await requireAdmin(req);
+  if (error || !user) return error;
+
+  const parsed = SyncSchema.safeParse(await req.json());
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid dataSourceId" }, { status: 400 });
+  }
+  const { dataSourceId } = parsed.data;
   const source = await prisma.dataSource.findUnique({ where: { id: dataSourceId } });
   if (!source) {
     return NextResponse.json({ error: "Data source not found" }, { status: 404 });

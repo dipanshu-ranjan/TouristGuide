@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { getCurrentUser } from "@/authentication/auth";
+import { requireAdmin } from "@/authentication/auth";
 import { prisma } from "@/database/prisma";
 
 const EntityPatchSchema = z.object({
@@ -19,10 +19,8 @@ const EntityPatchSchema = z.object({
 });
 
 export async function PATCH(req: NextRequest) {
-  const user = await getCurrentUser();
-  if (!user || user.role !== "ADMIN") {
-    return NextResponse.json({ error: "Admin access required" }, { status: 403 });
-  }
+  const { user, error } = await requireAdmin(req);
+  if (error || !user) return error;
 
   const parsed = EntityPatchSchema.safeParse(await req.json());
   if (!parsed.success) {
@@ -103,10 +101,8 @@ const CreateAttractionSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  const user = await getCurrentUser();
-  if (!user || user.role !== "ADMIN") {
-    return NextResponse.json({ error: "Admin access required" }, { status: 403 });
-  }
+  const { user, error } = await requireAdmin(req);
+  if (error || !user) return error;
 
   const parsed = CreateAttractionSchema.safeParse(await req.json());
   if (!parsed.success) {
@@ -164,10 +160,8 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  const user = await getCurrentUser();
-  if (!user || user.role !== "ADMIN") {
-    return NextResponse.json({ error: "Admin access required" }, { status: 403 });
-  }
+  const { user, error } = await requireAdmin(req);
+  if (error || !user) return error;
   const { searchParams } = new URL(req.url);
   const entityType = searchParams.get("entityType");
   const id = searchParams.get("id");

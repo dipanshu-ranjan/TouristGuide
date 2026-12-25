@@ -34,3 +34,16 @@ export function formatDateShort(dateInput: Date | string): string {
     year: "numeric",
   });
 }
+
+export function formatDateTime(dateInput: Date | string | null | undefined): string {
+  if (!dateInput) return "Never";
+  const d = typeof dateInput === "string" ? new Date(dateInput) : dateInput;
+  if (Number.isNaN(d.getTime())) return String(dateInput);
+  return d.toLocaleString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}

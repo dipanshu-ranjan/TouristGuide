@@ -8,6 +8,7 @@ import {
   verifyPassword,
 } from "@/authentication/auth";
 import { checkRateLimit } from "@/integrations/cache-rate-limit";
+import { recordLoginAttempt, verifySameOrigin } from "@/authentication/security";
 
 const VerifyOtpSchema = z.object({
   channel: z.enum(["EMAIL", "SMS"]).default("EMAIL"),
@@ -17,6 +18,10 @@ const VerifyOtpSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  if (!verifySameOrigin(req)) {
+    return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
+  }
+
   const ip = req.headers.get("x-forwarded-for") || "local";
   const rl = checkRateLimit(`otp-verify:${ip}`, 20, 60_000);
   if (!rl.allowed) {
@@ -56,6 +61,20 @@ export async function POST(req: NextRequest) {
     });
 
     if (!record) {
+      if (mode === "SIGN_IN") {
+        const existingUser = await prisma.user.findFirst({
+          where: { email: target },
+          select: { id: true },
+        });
+        await recordLoginAttempt({
+          userId: existingUser?.id || null,
+          attemptedEmail: target,
+          method: "EMAIL_OTP",
+          status: "FAILED",
+          failureReason: "OTP_EXPIRED_OR_MISSING",
+          req,
+        });
+      }
       return NextResponse.json(
         { error: "OTP expired or not requested. Please request a new code." },
         { status: 400 }
@@ -63,6 +82,20 @@ export async function POST(req: NextRequest) {
     }
 
     if (record.attempts >= 5) {
+      if (mode === "SIGN_IN") {
+        const existingUser = await prisma.user.findFirst({
+          where: { email: target },
+          select: { id: true },
+        });
+        await recordLoginAttempt({
+          userId: existingUser?.id || null,
+          attemptedEmail: target,
+          method: "EMAIL_OTP",
+          status: "FAILED",
+          failureReason: "MAX_OTP_ATTEMPTS",
+          req,
+        });
+      }
       return NextResponse.json(
         { error: "Maximum OTP attempts exceeded. Request a fresh code." },
         { status: 429 }
@@ -75,6 +108,20 @@ export async function POST(req: NextRequest) {
         where: { id: record.id },
         data: { attempts: { increment: 1 } },
       });
+      if (mode === "SIGN_IN") {
+        const existingUser = await prisma.user.findFirst({
+          where: { email: target },
+          select: { id: true },
+        });
+        await recordLoginAttempt({
+          userId: existingUser?.id || null,
+          attemptedEmail: target,
+          method: "EMAIL_OTP",
+          status: "FAILED",
+          failureReason: "INVALID_OTP",
+          req,
+        });
+      }
       return NextResponse.json({ error: "Incorrect OTP code." }, { status: 401 });
     }
 
@@ -98,10 +145,43 @@ export async function POST(req: NextRequest) {
     }
 
     if (mode === "SIGN_IN" && !user) {
+      await recordLoginAttempt({
+        userId: null,
+        attemptedEmail: target,
+        method: "EMAIL_OTP",
+        status: "FAILED",
+        failureReason: "ACCOUNT_NOT_FOUND",
+        req,
+      });
       return NextResponse.json(
         { error: "No account found for this email. Please sign up first." },
         { status: 404 }
       );
+    }
+
+    if (user && user.accountStatus === "SUSPENDED") {
+      await recordLoginAttempt({
+        userId: user.id,
+        attemptedEmail: target,
+        method: "EMAIL_OTP",
+        status: "FAILED",
+        failureReason: "ACCOUNT_SUSPENDED",
+        req,
+      });
+      return NextResponse.json(
+        { error: "This account has been suspended by an administrator." },
+        { status: 403 }
+      );
+    }
+
+    if (user && mode === "SIGN_IN") {
+      await recordLoginAttempt({
+        userId: user.id,
+        attemptedEmail: user.email || target,
+        method: "EMAIL_OTP",
+        status: "SUCCESS",
+        req,
+      });
     }
 
     if (user && (mode === "SIGN_IN" || currentUser)) {

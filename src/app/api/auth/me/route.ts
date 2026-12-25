@@ -1,24 +1,37 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/authentication/auth";
+import { verifySameOrigin } from "@/authentication/security";
 import { prisma } from "@/database/prisma";
+import { checkRateLimit } from "@/integrations/cache-rate-limit";
 
 export async function GET() {
   const user = await getCurrentUser();
   return NextResponse.json({ user });
 }
 
-const ProfilePatchSchema = z.object({
-  name: z.string().trim().min(2).max(80).optional(),
-  homeCity: z.string().trim().max(80).optional(),
-  preferredLanguage: z.enum(["en", "hi"]).optional(),
-  travelPreferences: z.array(z.string()).optional(),
-});
+const ProfilePatchSchema = z
+  .object({
+    name: z.string().trim().min(2).max(80).optional(),
+    homeCity: z.string().trim().max(80).optional(),
+    preferredLanguage: z.enum(["en", "hi"]).optional(),
+    travelPreferences: z.array(z.string()).optional(),
+  })
+  .strict();
 
 export async function PATCH(req: NextRequest) {
+  if (!verifySameOrigin(req)) {
+    return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
+  }
+
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const rl = checkRateLimit(`profile-patch:${user.id}`, 30, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: "Too many profile updates." }, { status: 429 });
   }
 
   try {

@@ -1,6 +1,9 @@
 import { cookies } from "next/headers";
+import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/database/prisma";
+import { checkRateLimit } from "@/integrations/cache-rate-limit";
+import { extractClientIp, verifySameOrigin } from "./security";
 import {
   signSessionToken,
   verifySessionToken,
@@ -60,11 +63,60 @@ export async function getCurrentUser() {
         preferredLanguage: true,
         travelPreferences: true,
         homeCity: true,
+        accountStatus: true,
+        lastLoginAt: true,
+        loginCount: true,
         createdAt: true,
       },
     });
+    if (!user || user.accountStatus === "SUSPENDED") {
+      return null;
+    }
     return user;
   } catch {
     return null;
   }
+}
+
+export async function requireAdmin(req?: NextRequest) {
+  if (req) {
+    const method = req.method.toUpperCase();
+    if (["POST", "PATCH", "PUT", "DELETE"].includes(method) && !verifySameOrigin(req)) {
+      return {
+        user: null,
+        error: NextResponse.json(
+          { error: "Cross-origin admin request blocked." },
+          { status: 403 }
+        ),
+      };
+    }
+
+    const ip = extractClientIp(req);
+    const rl = checkRateLimit(`admin-api:${ip}`, 90, 60_000);
+    if (!rl.allowed) {
+      return {
+        user: null,
+        error: NextResponse.json(
+          { error: "Too many admin requests. Please slow down." },
+          { status: 429 }
+        ),
+      };
+    }
+  }
+
+  const user = await getCurrentUser();
+  if (!user) {
+    return {
+      user: null,
+      error: NextResponse.json({ error: "Authentication required" }, { status: 401 }),
+    };
+  }
+  if (user.role !== "ADMIN") {
+    return {
+      user: null,
+      error: NextResponse.json({ error: "Admin access required" }, { status: 403 }),
+    };
+  }
+
+  return { user, error: null };
 }

@@ -3,7 +3,7 @@
 ## 1. Database Models (`database/prisma/schema.prisma`)
 
 Key relational models managed by Prisma ORM:
-- **Authentication & Verification:** `User` (nullable email/phone, `emailVerified`, `role`), `OtpVerification` (hashed 6-digit OTPs with expiry & attempt limits), `Wishlist`, `Review`, `TravelItinerary`, `ItineraryDay`, `ItineraryItem`, `Booking`.
+- **Authentication & Security:** `User` (nullable email/phone, `emailVerified`, `role`, `accountStatus`, `lastLoginAt`, `loginCount`), `LoginHistory` (successful/failed login audit timestamps, method, IP — never stores passwords, OTPs, or JWTs), `OtpVerification` (hashed 6-digit OTPs with expiry & attempt limits), `Wishlist`, `Review`, `TravelItinerary`, `ItineraryDay`, `ItineraryItem`, `Booking`.
 - **Tourism Content:** `State` (all 28 States + 8 UTs), `City`, `Attraction`, `Hotel`, `HotelRoom`, `Airport`, `RailwayStation`, `BusStation`, `TransportRoute`, `Restaurant`, `Experience`, `TravelCircuit`.
 - **Traceability & Governance:** `DataSource`, `TourismStatistic`, `SynchronizationLog`, `CorrectionSubmission`, `NewsletterSubscriber`.
 
@@ -34,8 +34,21 @@ npm run db:studio     # Open Prisma visual database browser
   - `POST /api/planner/generate`, `GET/POST /api/itineraries`, `DELETE/PATCH /api/itineraries/[id]`
   - `GET/POST/DELETE /api/wishlist`, `POST /api/reviews`, `POST /api/newsletter`, `POST /api/corrections`
   - `GET /api/bookings`, `POST /api/bookings/create-order`, `POST /api/bookings/verify` (Razorpay HMAC signature check).
-- **Admin Governance (`/api/admin/*`, `ADMIN` role required):**
-  - `GET /api/admin/overview`, `POST/PATCH/DELETE /api/admin/entities`, `PATCH /api/admin/corrections`, `POST /api/admin/sync`.
+- **Admin Governance (`/api/admin/*`, `ADMIN` role + server-side DB verification + CSRF + rate limiting):**
+  - `GET /api/admin/overview`, `GET / PATCH /api/admin/users` (paginated user search, status control), `GET /api/admin/login-analytics` (daily/weekly trends, failed attempts, audit log), `POST/PATCH/DELETE /api/admin/entities`, `PATCH /api/admin/corrections`, `POST /api/admin/sync`.
+
+---
+
+## 4. Recommended SQLite Backup & Security Strategy
+
+1. **Automated Online SQLite Backup (Zero Downtime):**
+   Use SQLite's safe `.backup` command or a daily Windows Task Scheduler / cron script so `database/prisma/dev.db` is copied consistently without partial writes:
+   ```bash
+   sqlite3 database/prisma/dev.db ".backup 'backups/dev-backup-$(date +%F).db'"
+   ```
+   *(If `sqlite3` CLI is unavailable, stop the Node server briefly before copying `database/prisma/dev.db` so no WAL/journal writes are in flight.)*
+2. **Off-Machine / Encrypted Retention:** Store rolling 7-day daily backups and 4-week weekly snapshots outside the Git repository (`backups/` is gitignored; never push `dev.db` or `.env` to GitHub).
+3. **Zero-Secret Audit Logs:** `LoginHistory` records only user IDs, masked/normalized login identifiers, timestamps, methods, and outcomes (`SUCCESS` / `FAILED`) — passwords, OTP codes, and JWT tokens are never persisted in audit logs or returned to clients.
 
 ---
 

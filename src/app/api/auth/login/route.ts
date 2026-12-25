@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/database/prisma";
 import { setSessionCookie, signSessionToken, verifyPassword } from "@/authentication/auth";
+import { extractClientIp, recordLoginAttempt, verifySameOrigin } from "@/authentication/security";
 import { checkRateLimit } from "@/integrations/cache-rate-limit";
 
 const LoginSchema = z.object({
@@ -18,7 +19,11 @@ function normalizePhone(raw: string): string {
 }
 
 export async function POST(req: NextRequest) {
-  const ip = req.headers.get("x-forwarded-for") || "local";
+  if (!verifySameOrigin(req)) {
+    return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
+  }
+
+  const ip = extractClientIp(req);
   const rl = checkRateLimit(`login:${ip}`, 25, 60_000);
   if (!rl.allowed) {
     return NextResponse.json(
@@ -47,11 +52,42 @@ export async function POST(req: NextRequest) {
     });
 
     if (!user || !(await verifyPassword(parsed.data.password, user.passwordHash))) {
+      await recordLoginAttempt({
+        userId: user?.id || null,
+        attemptedEmail: rawId,
+        method: "PASSWORD",
+        status: "FAILED",
+        failureReason: user ? "INVALID_PASSWORD" : "ACCOUNT_NOT_FOUND",
+        req,
+      });
       return NextResponse.json(
         { error: "Invalid email/mobile number or password." },
         { status: 401 }
       );
     }
+
+    if (user.accountStatus === "SUSPENDED") {
+      await recordLoginAttempt({
+        userId: user.id,
+        attemptedEmail: user.email || rawId,
+        method: "PASSWORD",
+        status: "FAILED",
+        failureReason: "ACCOUNT_SUSPENDED",
+        req,
+      });
+      return NextResponse.json(
+        { error: "This account has been suspended by an administrator." },
+        { status: 403 }
+      );
+    }
+
+    await recordLoginAttempt({
+      userId: user.id,
+      attemptedEmail: user.email || user.phone || rawId,
+      method: "PASSWORD",
+      status: "SUCCESS",
+      req,
+    });
 
     const token = await signSessionToken({
       userId: user.id,

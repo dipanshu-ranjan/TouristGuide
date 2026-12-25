@@ -16,16 +16,20 @@ model User {
   role                String   @default("USER") // USER | ADMIN
   emailVerified       Boolean  @default(false)
   phoneVerified       Boolean  @default(false)
-  preferredLanguage   String   @default("en")
-  travelPreferences   String?  // JSON string
+  preferredLanguage   String    @default("en")
+  travelPreferences   String?   // JSON string
   homeCity            String?
-  createdAt           DateTime @default(now())
-  updatedAt           DateTime @updatedAt
+  accountStatus       String    @default("ACTIVE") // ACTIVE | SUSPENDED
+  lastLoginAt         DateTime?
+  loginCount          Int       @default(0)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
 
   itineraries         TravelItinerary[]
   reviews             Review[]
   wishlists           Wishlist[]
   bookings            Booking[]
+  loginHistory        LoginHistory[]
   correctionsSubmitted DataCorrection[] @relation("SubmittedCorrections")
   correctionsReviewed  DataCorrection[] @relation("ReviewedCorrections")
   updatedStates       State[]          @relation("StateUpdatedBy")
@@ -33,6 +37,24 @@ model User {
   updatedHotels       Hotel[]          @relation("HotelUpdatedBy")
 
   @@map("users")
+}
+
+model LoginHistory {
+  id             String   @id @default(cuid())
+  userId         String?
+  user           User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  attemptedEmail String?
+  method         String   @default("PASSWORD") // PASSWORD | EMAIL_OTP
+  status         String   // SUCCESS | FAILED
+  failureReason  String?
+  ipAddress      String?
+  userAgent      String?
+  createdAt      DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@map("login_history")
 }
 
 model OtpVerification {

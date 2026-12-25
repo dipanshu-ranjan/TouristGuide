@@ -44,6 +44,11 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(new URL("/", req.url));
   }
 
+  // Admin dashboard pages require ADMIN role (API routes also verify server-side from DB)
+  if ((pathname === "/admin" || pathname.startsWith("/admin/")) && payload.role !== "ADMIN") {
+    return NextResponse.redirect(new URL("/", req.url));
+  }
+
   return NextResponse.next();
 }
 
