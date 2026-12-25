@@ -28,11 +28,12 @@ export function getNotificationConfigStatus() {
 
 function getSmtpTransporter() {
   const user = process.env.SMTP_USER?.trim();
-  const pass = process.env.SMTP_PASS?.trim();
-  if (!user || !pass) return null;
+  const rawPass = process.env.SMTP_PASS?.trim();
+  if (!user || !rawPass) return null;
 
   const host = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
   const port = Number(process.env.SMTP_PORT || "465");
+  const pass = host.includes("gmail.com") ? rawPass.replace(/\s+/g, "") : rawPass;
 
   return nodemailer.createTransport({
     host,
