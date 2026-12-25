@@ -15,6 +15,7 @@ import {
   X,
   Globe,
   LogOut,
+  RefreshCw,
 } from "lucide-react";
 import { useApp } from "@/frontend/components/providers/AppProviders";
 import { LOCALE_LABELS, SupportedLocale } from "@/frontend/utils/i18n";
@@ -162,9 +163,10 @@ export function Navbar() {
 
             {/* User Account */}
             {user ? (
-              <div className="hidden sm:flex items-center gap-1">
+              <div className="hidden sm:flex items-center gap-1.5">
                 <Link
                   href="/account"
+                  title={user.email || user.name}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-forest-700 text-cream-50 text-xs font-semibold hover:bg-forest-600 transition-colors"
                 >
                   <User className="h-3.5 w-3.5" />
@@ -174,14 +176,28 @@ export function Navbar() {
                   type="button"
                   onClick={async () => {
                     await logout();
+                    router.push("/login");
+                    router.refresh();
+                  }}
+                  title="Switch account / sign in with different email"
+                  className="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-forest-900/15 dark:border-gold-300/20 text-xs font-semibold text-forest-800 dark:text-cream-100 hover:bg-sand-200/80 dark:hover:bg-forest-800 transition-colors"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  Switch
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await logout();
                     router.push("/");
                     router.refresh();
                   }}
-                  aria-label="Sign out"
-                  title="Sign out"
-                  className="p-2 rounded-lg text-forest-700 dark:text-cream-200 hover:bg-sand-200/80 dark:hover:bg-forest-800"
+                  aria-label="Logout"
+                  title="Logout"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200/80 dark:bg-rose-950/50 dark:text-rose-200 dark:border-rose-800/50 text-xs font-semibold hover:bg-rose-100 dark:hover:bg-rose-900/60 transition-colors"
                 >
-                  <LogOut className="h-4 w-4" />
+                  <LogOut className="h-3.5 w-3.5" />
+                  Logout
                 </button>
               </div>
             ) : (
@@ -292,13 +308,39 @@ export function Navbar() {
                 </Link>
               )}
               {user ? (
-                <Link
-                  href="/account"
-                  onClick={() => setMobileOpen(false)}
-                  className="px-3 py-1.5 rounded-lg bg-forest-700 text-cream-50 text-xs font-semibold"
-                >
-                  My Account
-                </Link>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link
+                    href="/account"
+                    onClick={() => setMobileOpen(false)}
+                    className="px-3 py-1.5 rounded-lg bg-forest-700 text-cream-50 text-xs font-semibold"
+                  >
+                    My Account
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      setMobileOpen(false);
+                      await logout();
+                      router.push("/login");
+                      router.refresh();
+                    }}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-forest-900/20 text-xs font-semibold"
+                  >
+                    <RefreshCw className="h-3 w-3" /> Switch Email
+                  </button>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      setMobileOpen(false);
+                      await logout();
+                      router.push("/");
+                      router.refresh();
+                    }}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold"
+                  >
+                    <LogOut className="h-3 w-3" /> Logout
+                  </button>
+                </div>
               ) : (
                 <Link
                   href="/login"

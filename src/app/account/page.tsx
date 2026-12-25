@@ -2,11 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Calendar,
   CheckCircle2,
   CreditCard,
+  LogOut,
   Mail,
+  RefreshCw,
   Save,
   ShieldCheck,
   Trash2,
@@ -39,7 +42,8 @@ interface BookingRow {
 }
 
 export default function AccountPage() {
-  const { user, refreshUser, setLocale } = useApp();
+  const router = useRouter();
+  const { user, refreshUser, logout, setLocale } = useApp();
   const [name, setName] = useState("");
   const [homeCity, setHomeCity] = useState("");
   const [lang, setLang] = useState<"en" | "hi">("en");
@@ -160,14 +164,38 @@ export default function AccountPage() {
             </span>
           </div>
         </div>
-        {user.role === "ADMIN" && (
-          <Link
-            href="/admin"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gold-500 text-forest-950 text-xs font-bold"
+        <div className="flex flex-wrap items-center gap-2">
+          {user.role === "ADMIN" && (
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gold-500 text-forest-950 text-xs font-bold"
+            >
+              <ShieldCheck className="h-4 w-4" /> Open Admin Dashboard
+            </Link>
+          )}
+          <button
+            type="button"
+            onClick={async () => {
+              await logout();
+              router.push("/login");
+              router.refresh();
+            }}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-forest-900/20 dark:border-gold-300/25 text-xs font-bold hover:bg-sand-100 dark:hover:bg-forest-800"
           >
-            <ShieldCheck className="h-4 w-4" /> Open Admin Dashboard
-          </Link>
-        )}
+            <RefreshCw className="h-3.5 w-3.5" /> Switch Email / Account
+          </button>
+          <button
+            type="button"
+            onClick={async () => {
+              await logout();
+              router.push("/");
+              router.refresh();
+            }}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold"
+          >
+            <LogOut className="h-3.5 w-3.5" /> Logout
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">

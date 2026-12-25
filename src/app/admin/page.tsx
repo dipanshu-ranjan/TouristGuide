@@ -13,6 +13,7 @@ import {
   Database,
   KeyRound,
   Lock,
+  LogOut,
   Mail,
   Plus,
   RefreshCw,
@@ -192,7 +193,7 @@ interface SecurityAuditResponse {
 
 export default function AdminDashboardPage() {
   const router = useRouter();
-  const { user, refreshUser } = useApp();
+  const { user, refreshUser, logout } = useApp();
   const [data, setData] = useState<AdminOverview | null>(null);
   const [tab, setTab] = useState<
     "users" | "logins" | "security" | "attractions" | "hotels" | "sources" | "corrections"
@@ -577,11 +578,35 @@ export default function AdminDashboardPage() {
           </span>
           <h1 className="font-serif text-4xl font-bold mt-1">Platform Curation & Sync</h1>
         </div>
-        {msg && (
-          <span className="px-4 py-2 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-semibold">
-            {msg}
-          </span>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {msg && (
+            <span className="px-4 py-2 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-semibold">
+              {msg}
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={async () => {
+              await logout();
+              router.push("/login");
+              router.refresh();
+            }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-forest-900/20 dark:border-gold-300/25 text-xs font-bold hover:bg-sand-100 dark:hover:bg-forest-800"
+          >
+            <RefreshCw className="h-3.5 w-3.5" /> Switch Account
+          </button>
+          <button
+            type="button"
+            onClick={async () => {
+              await logout();
+              router.push("/");
+              router.refresh();
+            }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold"
+          >
+            <LogOut className="h-3.5 w-3.5" /> Logout
+          </button>
+        </div>
       </div>
 
       {data && (
