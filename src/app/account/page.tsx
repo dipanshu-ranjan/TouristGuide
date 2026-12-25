@@ -88,7 +88,11 @@ export default function AccountPage() {
     if (!user) return;
     setOtpChannel(channel);
     setVerifyMsg("");
-    const target = channel === "EMAIL" ? user.email : phoneInput;
+    const target = channel === "EMAIL" ? user.email || "" : phoneInput;
+    if (!target.trim()) {
+      setVerifyMsg(`Please provide a ${channel === "EMAIL" ? "email address" : "mobile number"}.`);
+      return;
+    }
     const res = await fetch("/api/auth/otp/send", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -101,7 +105,7 @@ export default function AccountPage() {
   const verifyOtpCode = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
-    const target = otpChannel === "EMAIL" ? user.email : phoneInput;
+    const target = otpChannel === "EMAIL" ? user.email || "" : phoneInput;
     const res = await fetch("/api/auth/otp/verify", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -146,7 +150,7 @@ export default function AccountPage() {
         <div>
           <h1 className="font-serif text-4xl font-bold">Hello, {user.name}</h1>
           <div className="flex flex-wrap items-center gap-3 text-xs mt-1">
-            <span>{user.email}</span>
+            {user.email && <span>{user.email}</span>}
             <span
               className={`px-2 py-0.5 rounded-full font-semibold inline-flex items-center gap-1 ${
                 user.emailVerified
@@ -229,15 +233,17 @@ export default function AccountPage() {
           {/* Email & Mobile OTP Verification */}
           <div className="rounded-2xl p-6 bg-white dark:bg-forest-900 border space-y-3 text-xs">
             <h2 className="font-serif text-lg font-bold">Verify Email & Mobile Number</h2>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => sendVerificationOtp("EMAIL")}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-xl bg-forest-700 text-white font-semibold"
-              >
-                <Mail className="h-3.5 w-3.5" /> Send Email OTP
-              </button>
-            </div>
+            {user.email && (
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => sendVerificationOtp("EMAIL")}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-xl bg-forest-700 text-white font-semibold"
+                >
+                  <Mail className="h-3.5 w-3.5" /> Send Email OTP
+                </button>
+              </div>
+            )}
 
             <div className="flex gap-2 pt-1">
               <input

@@ -6,7 +6,7 @@ import { SupportedLocale, UI_TRANSLATIONS } from "@/lib/i18n";
 export interface AuthUser {
   id: string;
   name: string;
-  email: string;
+  email: string | null;
   phone?: string | null;
   role: string;
   emailVerified?: boolean;

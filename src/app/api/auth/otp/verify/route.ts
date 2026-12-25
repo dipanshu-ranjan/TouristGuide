@@ -113,7 +113,7 @@ export async function POST(req: NextRequest) {
     if (user && (mode === "SIGN_IN" || currentUser)) {
       const token = await signSessionToken({
         userId: user.id,
-        email: user.email,
+        email: user.email || user.phone || user.id,
         name: user.name,
         role: user.role,
         verified: Boolean(user.emailVerified || user.phoneVerified),
