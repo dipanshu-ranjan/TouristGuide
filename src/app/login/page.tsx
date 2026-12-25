@@ -22,6 +22,13 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const getNextUrl = (role?: string) => {
+    const params = new URLSearchParams(window.location.search);
+    const next = params.get("next");
+    if (next && next.startsWith("/")) return next;
+    return role === "ADMIN" ? "/admin" : "/";
+  };
+
   const handlePasswordLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
@@ -30,14 +37,15 @@ export default function LoginPage() {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ identifier: email, password }),
       });
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Sign in failed.");
       } else {
         await refreshUser();
-        router.push(data.user.role === "ADMIN" ? "/admin" : "/account");
+        router.push(getNextUrl(data.user.role));
+        router.refresh();
       }
     } catch {
       setError("Network error while signing in.");
@@ -84,7 +92,8 @@ export default function LoginPage() {
         setError(data.error || "OTP verification failed.");
       } else {
         await refreshUser();
-        router.push(data.user?.role === "ADMIN" ? "/admin" : "/account");
+        router.push(getNextUrl(data.user?.role));
+        router.refresh();
       }
     } finally {
       setLoading(false);
@@ -131,14 +140,17 @@ export default function LoginPage() {
         {authMode === "PASSWORD" ? (
           <form onSubmit={handlePasswordLogin} className="space-y-4 text-sm">
             <div>
-              <label className="block text-xs font-semibold mb-1">Email</label>
+              <label className="block text-xs font-semibold mb-1">
+                Email or Mobile Number
+              </label>
               <div className="relative">
                 <Mail className="h-4 w-4 text-forest-500 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
-                  type="email"
+                  type="text"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com or +919876543210"
                   className="w-full pl-9 pr-3 py-2.5 rounded-xl border bg-cream-50 dark:bg-forest-950"
                 />
               </div>

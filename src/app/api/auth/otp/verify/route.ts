@@ -103,18 +103,20 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    if (mode === "SIGN_IN") {
-      if (!user) {
-        return NextResponse.json(
-          { error: "No account found for this email/phone. Please register first." },
-          { status: 404 }
-        );
-      }
+    if (mode === "SIGN_IN" && !user) {
+      return NextResponse.json(
+        { error: "No account found for this email/phone. Please sign up first." },
+        { status: 404 }
+      );
+    }
+
+    if (user && (mode === "SIGN_IN" || currentUser)) {
       const token = await signSessionToken({
         userId: user.id,
         email: user.email,
         name: user.name,
         role: user.role,
+        verified: Boolean(user.emailVerified || user.phoneVerified),
       });
       await setSessionCookie(token);
     }

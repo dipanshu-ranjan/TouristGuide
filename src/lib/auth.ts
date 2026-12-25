@@ -1,23 +1,15 @@
-import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
 import { prisma } from "./prisma";
+import {
+  signSessionToken,
+  verifySessionToken,
+  type SessionPayload,
+} from "./session-token";
+
+export { signSessionToken, verifySessionToken, type SessionPayload };
 
 const SESSION_COOKIE_NAME = "tgi_session";
-
-function getJwtSecret() {
-  const secret =
-    process.env.JWT_SECRET ||
-    "incredible-india-tourism-dev-secret-change-in-production-32chars";
-  return new TextEncoder().encode(secret);
-}
-
-export interface SessionPayload {
-  userId: string;
-  email: string;
-  name: string;
-  role: string;
-}
 
 export async function hashPassword(password: string): Promise<string> {
   return bcrypt.hash(password, 12);
@@ -28,37 +20,6 @@ export async function verifyPassword(
   hash: string
 ): Promise<boolean> {
   return bcrypt.compare(password, hash);
-}
-
-export async function signSessionToken(payload: SessionPayload): Promise<string> {
-  return new SignJWT({ ...payload })
-    .setProtectedHeader({ alg: "HS256" })
-    .setIssuedAt()
-    .setExpirationTime("7d")
-    .sign(getJwtSecret());
-}
-
-export async function verifySessionToken(
-  token: string
-): Promise<SessionPayload | null> {
-  try {
-    const { payload } = await jwtVerify(token, getJwtSecret());
-    if (
-      typeof payload.userId === "string" &&
-      typeof payload.email === "string" &&
-      typeof payload.role === "string"
-    ) {
-      return {
-        userId: payload.userId,
-        email: payload.email,
-        name: typeof payload.name === "string" ? payload.name : "Traveler",
-        role: payload.role,
-      };
-    }
-    return null;
-  } catch {
-    return null;
-  }
 }
 
 export async function setSessionCookie(token: string) {

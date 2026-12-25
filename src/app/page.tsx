@@ -1,9 +1,47 @@
 import { prisma } from "@/lib/prisma";
+import { getCurrentUser } from "@/lib/auth";
 import { HomepageClient } from "@/components/home/HomepageClient";
+import { WelcomeGate } from "@/components/auth/WelcomeGate";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
+  const currentUser = await getCurrentUser();
+  const isVerifiedUser = Boolean(
+    currentUser && (currentUser.emailVerified || currentUser.phoneVerified)
+  );
+
+  if (!isVerifiedUser) {
+    const [totalStates, totalAttractions, sampleAttraction] = await Promise.all([
+      prisma.state.count(),
+      prisma.attraction.count(),
+      prisma.attraction.findFirst({
+        where: { slug: "taj-mahal-agra" },
+        select: { imageUrl: true },
+      }),
+    ]);
+
+    return (
+      <WelcomeGate
+        user={
+          currentUser
+            ? {
+                id: currentUser.id,
+                name: currentUser.name,
+                email: currentUser.email,
+                phone: currentUser.phone,
+                emailVerified: currentUser.emailVerified,
+                phoneVerified: currentUser.phoneVerified,
+              }
+            : null
+        }
+        heroImage={sampleAttraction?.imageUrl || ""}
+        totalStates={totalStates}
+        totalAttractions={totalAttractions}
+      />
+    );
+  }
+
   const [
     states,
     popularCities,

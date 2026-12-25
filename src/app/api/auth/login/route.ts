@@ -5,9 +5,17 @@ import { setSessionCookie, signSessionToken, verifyPassword } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/integrations/cache-rate-limit";
 
 const LoginSchema = z.object({
-  email: z.string().trim().email().toLowerCase(),
+  identifier: z.string().trim().min(3).max(120).optional(),
+  email: z.string().trim().min(3).max(120).optional(),
   password: z.string().min(1),
 });
+
+function normalizePhone(raw: string): string {
+  const digits = raw.replace(/[\s-()]/g, "");
+  if (digits.startsWith("+")) return digits;
+  if (/^[6-9]\d{9}$/.test(digits)) return `+91${digits}`;
+  return `+${digits}`;
+}
 
 export async function POST(req: NextRequest) {
   const ip = req.headers.get("x-forwarded-for") || "local";
@@ -22,20 +30,25 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const parsed = LoginSchema.safeParse(body);
-    if (!parsed.success) {
+    const rawId = (parsed.success ? parsed.data.identifier || parsed.data.email : "")?.trim();
+
+    if (!parsed.success || !rawId) {
       return NextResponse.json(
-        { error: "Please enter a valid email and password." },
+        { error: "Please enter a valid email or mobile number and password." },
         { status: 400 }
       );
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: parsed.data.email },
+    const isEmail = rawId.includes("@");
+    const user = await prisma.user.findFirst({
+      where: isEmail
+        ? { email: rawId.toLowerCase() }
+        : { phone: normalizePhone(rawId) },
     });
 
     if (!user || !(await verifyPassword(parsed.data.password, user.passwordHash))) {
       return NextResponse.json(
-        { error: "Invalid email or password." },
+        { error: "Invalid email/mobile number or password." },
         { status: 401 }
       );
     }
@@ -45,6 +58,7 @@ export async function POST(req: NextRequest) {
       email: user.email,
       name: user.name,
       role: user.role,
+      verified: Boolean(user.emailVerified || user.phoneVerified),
     });
     await setSessionCookie(token);
 
@@ -53,7 +67,10 @@ export async function POST(req: NextRequest) {
         id: user.id,
         name: user.name,
         email: user.email,
+        phone: user.phone,
         role: user.role,
+        emailVerified: user.emailVerified,
+        phoneVerified: user.phoneVerified,
         preferredLanguage: user.preferredLanguage,
         homeCity: user.homeCity,
       },

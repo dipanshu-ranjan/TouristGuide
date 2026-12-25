@@ -27,17 +27,24 @@ export function Navbar() {
   const [quickQuery, setQuickQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
 
-  const navLinks = [
-    { href: "/", label: t.nav.home },
-    { href: "/explore", label: t.nav.explore },
-    { href: "/states", label: t.nav.states },
-    { href: "/places", label: t.nav.places },
-    { href: "/hotels", label: t.nav.hotels },
-    { href: "/transport", label: t.nav.transport },
-    { href: "/experiences", label: t.nav.experiences },
-    { href: "/planner", label: t.nav.planner },
-    { href: "/about", label: t.nav.about },
-  ];
+  const isUnlocked = Boolean(user && (user.emailVerified || user.phoneVerified));
+
+  const navLinks = isUnlocked
+    ? [
+        { href: "/", label: t.nav.home },
+        { href: "/explore", label: t.nav.explore },
+        { href: "/states", label: t.nav.states },
+        { href: "/places", label: t.nav.places },
+        { href: "/hotels", label: t.nav.hotels },
+        { href: "/transport", label: t.nav.transport },
+        { href: "/experiences", label: t.nav.experiences },
+        { href: "/planner", label: t.nav.planner },
+        { href: "/about", label: t.nav.about },
+      ]
+    : [
+        { href: "/", label: t.nav.home },
+        { href: "/about", label: t.nav.about },
+      ];
 
   const handleQuickSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -165,7 +172,11 @@ export function Navbar() {
                 </Link>
                 <button
                   type="button"
-                  onClick={logout}
+                  onClick={async () => {
+                    await logout();
+                    router.push("/");
+                    router.refresh();
+                  }}
                   aria-label="Sign out"
                   title="Sign out"
                   className="p-2 rounded-lg text-forest-700 dark:text-cream-200 hover:bg-sand-200/80 dark:hover:bg-forest-800"
